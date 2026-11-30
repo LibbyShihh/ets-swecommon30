@@ -1,0 +1,14 @@
+{
+  "type": "DataRecord",
+  "label": "Station readings",
+  "fields": [
+    { "name": "station", "type": "Text", "definition": "http://example.org/def/stationId" },
+    {
+      "name": "temps",
+      "type": "DataArray",
+      "optional": true,
+      "elementCount": { "type": "Count", "value": 3 },
+      "elementType": { "name": "temp", "type": "Quantity", "definition": "http://example.org/def/temp", "uom": { "code": "Cel" } }
+    }
+  ]
+}

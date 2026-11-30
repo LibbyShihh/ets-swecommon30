@@ -1,0 +1,14 @@
+{
+  "type": "DataRecord",
+  "label": "Track",
+  "fields": [
+    { "name": "id", "type": "Text", "definition": "http://example.org/def/id" },
+    {
+      "name": "points",
+      "type": "DataArray",
+      "optional": true,
+      "elementCount": { "type": "Count" },
+      "elementType": { "name": "temp", "type": "Quantity", "definition": "http://example.org/def/temp", "uom": { "code": "Cel" } }
+    }
+  ]
+}

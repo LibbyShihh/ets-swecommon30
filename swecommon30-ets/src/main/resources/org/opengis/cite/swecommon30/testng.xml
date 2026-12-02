@@ -66,6 +66,7 @@
       <class name="org.opengis.cite.swecommon30.jsonschema.JsonChoiceObjectValidTest" />
       <class name="org.opengis.cite.swecommon30.jsonschema.JsonArrayValuesValidTest" />
       <class name="org.opengis.cite.swecommon30.jsonschema.JsonGeometryValidTest" />
+      <class name="org.opengis.cite.swecommon30.jsonschema.JsonScalarValueValidTest" />
     </classes>
   </test>
   <!-- Add test sets for other conformance classes/levels -->

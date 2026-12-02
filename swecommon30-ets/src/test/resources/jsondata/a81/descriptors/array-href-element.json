@@ -1,0 +1,6 @@
+{
+  "type": "DataArray",
+  "elementCount": { "type": "Count" },
+  "elementType": { "name": "item", "href": "http://example.org/components/item.json" },
+  "encoding": { "type": "JSONEncoding" }
+}

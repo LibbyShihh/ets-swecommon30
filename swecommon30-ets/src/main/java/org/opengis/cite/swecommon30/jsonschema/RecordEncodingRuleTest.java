@@ -80,6 +80,9 @@ public class RecordEncodingRuleTest {
                     Map<String, String> unchecked) {
                 String type = component == null ? "" : component.path("type").asText();
                 if (("DataRecord".equals(type) || "Vector".equals(type)) && !component.has("href")
+                        && value.isArray()) {
+                    records.add(location);
+                } else if (("DataRecord".equals(type) || "Vector".equals(type)) && !component.has("href")
                         && value.isObject()) {
                     records.add(location);
                     String membersKey = "DataRecord".equals(type) ? "fields" : "coordinates";
@@ -125,7 +128,7 @@ public class RecordEncodingRuleTest {
         if (records.isEmpty()) {
             throw new SkipException(String.format(
                     "Test skipped [%s %s]: Not applicable; the encoded values contain no DataRecord or Vector "
-                            + "value encoded as a JSON Object.",
+                            + "value.",
                     abstractTest, conformancePath));
         }
     }

@@ -190,13 +190,23 @@ public class JsonEncodingRulesValidator {
     /**
      * A.85 (DataRecord fields) and A.86 (Vector coordinates): a JSON Object whose members are named
      * like the fields or coordinates, each valid by its descriptor. Only a record field marked
-     * optional may be omitted or null (Requirement 85 B); A.86 allows neither.
+     * optional may be omitted or null (Requirement 85 B); A.86 allows neither. A JSON Array fails, but its
+     * items are still checked by position.
      */
     private void checkMembers(JsonNode component, String membersKey, String abstractTest, JsonNode value,
             String location, List<String> violations, Map<String, String> unchecked) {
         String type = component.path("type").asText();
         if (!value.isObject()) {
             violations.add(violation(location, abstractTest, "a JSON Object for " + type, value));
+            if (value.isArray()) {
+                JsonNode fields = component.path(membersKey);
+                for (int i = 0; i < Math.min(value.size(), fields.size()); i++) {
+                    boolean optional = "A.85".equals(abstractTest) && fields.get(i).path("optional").asBoolean(false);
+                    if (!(optional && value.get(i).isNull())) {
+                        validate(fields.get(i), value.get(i), location + "[" + i + "]", violations, unchecked);
+                    }
+                }
+            }
             return;
         }
         Map<String, JsonNode> members = byName(component.path(membersKey));

@@ -1,0 +1,20 @@
+{
+  "type": "DataRecord",
+  "label": "Observation with a nested record",
+  "fields": [
+    {
+      "name": "time",
+      "type": "Time",
+      "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+      "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" }
+    },
+    {
+      "name": "inner",
+      "type": "DataRecord",
+      "fields": [
+        { "name": "a", "type": "Quantity", "definition": "http://example.org/def/a", "uom": { "code": "m" } },
+        { "name": "b", "type": "Quantity", "definition": "http://example.org/def/b", "uom": { "code": "m" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "DataArray",
+  "label": "Wind observations",
+  "elementCount": { "type": "Count", "value": 2 },
+  "elementType": {
+    "name": "wind",
+    "type": "DataRecord",
+    "fields": [
+      { "name": "speed", "type": "Quantity", "definition": "http://example.org/def/windSpeed", "uom": { "code": "m/s" } },
+      { "name": "direction", "type": "Quantity", "definition": "http://example.org/def/windDirection", "uom": { "code": "deg" } }
+    ]
+  },
+  "encoding": { "type": "JSONEncoding" }
+}

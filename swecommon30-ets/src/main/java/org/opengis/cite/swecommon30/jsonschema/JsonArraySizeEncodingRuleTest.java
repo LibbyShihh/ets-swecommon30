@@ -3,6 +3,7 @@ package org.opengis.cite.swecommon30.jsonschema;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -74,15 +75,35 @@ public class JsonArraySizeEncodingRuleTest {
 
         List<String> arrays = new ArrayList<>();
         List<String> violations = new ArrayList<>();
+        List<String> unresolved = new ArrayList<>();
+        Map<String, JsonNode> valuesById = new HashMap<>();
         JsonEncodingRulesValidator encodingRules = new JsonEncodingRulesValidator() {
             @Override
             public void validate(JsonNode component, JsonNode value, String location, List<String> walked,
                     Map<String, String> unchecked) {
+                if (component != null && value.isObject()) {
+                    for (String members : new String[] { "fields", "coordinates" }) {
+                        for (JsonNode member : component.path(members)) {
+                            if (member.has("id")) {
+                                valuesById.put("#" + member.get("id").asText(),
+                                        value.path(member.path("name").asText()));
+                            }
+                        }
+                    }
+                }
                 if (isVariableSizeArray(component)) {
                     arrays.add(location);
+                    String href = component.path("elementCount").path("href").asText(null);
+                    JsonNode count = href == null ? null : valuesById.get(href);
                     if (!value.isArray()) {
                         violations.add(String.format("%s: A.81: expects a JSON Array, whose number of elements "
                                 + "gives the array size; found %s", location, found(value)));
+                    } else if (href != null && (count == null || !count.isNumber())) {
+                        unresolved.add(String.format("  %s: elementCount %s does not resolve to a JSON Number in "
+                                + "the values", location, href));
+                    } else if (href != null && count.asInt() != value.size()) {
+                        violations.add(String.format("%s: A.81: elementCount %s gives the array size %s, but the "
+                                + "JSON Array has %d elements", location, href, count, value.size()));
                     }
                 }
                 super.validate(component, value, location, walked, unchecked);
@@ -92,8 +113,8 @@ public class JsonArraySizeEncodingRuleTest {
         encodingRules.validate(descriptor, testSubject, "values", new ArrayList<>(), unchecked);
 
         Assert.assertTrue(violations.isEmpty(), dataValidationError(abstractTest, conformancePath,
-                "The values of variable size DataArray components do not include a value specifying the array "
-                        + "size:" + System.lineSeparator() + violations.stream()
+                "The values of variable size DataArray components do not include a value correctly specifying the "
+                        + "array size:" + System.lineSeparator() + violations.stream()
                                 .map(line -> "  " + line).collect(Collectors.joining(System.lineSeparator()))));
 
         // A component given by href may hide arrays; an srs is never needed to decode an array size.
@@ -101,6 +122,7 @@ public class JsonArraySizeEncodingRuleTest {
                 .filter(e -> e.getKey().startsWith("descriptor "))
                 .map(e -> "  " + e.getKey() + ": " + e.getValue())
                 .collect(Collectors.toList());
+        incomplete.addAll(unresolved);
         if (!incomplete.isEmpty()) {
             throw new SkipException(String.format(
                     "Test skipped [%s %s]: A.81 verification is incomplete because these could not be checked:%s%s",

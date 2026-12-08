@@ -1,0 +1,12 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "pair",
+    "fields": [
+      { "type": "Quantity", "name": "a", "definition": "http://example.org/def/q", "uom": { "code": "m" } },
+      { "type": "Quantity", "name": "b", "definition": "http://example.org/def/q", "uom": { "code": "m" } }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": ";", "decimalSeparator": "," }
+}

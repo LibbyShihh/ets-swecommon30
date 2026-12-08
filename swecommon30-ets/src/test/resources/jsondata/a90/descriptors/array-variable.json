@@ -1,0 +1,6 @@
+{
+  "type": "DataArray",
+  "definition": "http://example.org/def/samples",
+  "elementType": { "type": "Quantity", "name": "sample", "definition": "http://example.org/def/sample", "uom": { "code": "m" } },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "@@", "tokenSeparator": "," }
+}

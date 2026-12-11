@@ -1,0 +1,12 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "log",
+    "fields": [
+      { "type": "Time", "name": "time", "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime", "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" } },
+      { "type": "Text", "name": "note", "definition": "http://example.org/def/note" }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "tokenSeparator": ",", "blockSeparator": ";\n" }
+}

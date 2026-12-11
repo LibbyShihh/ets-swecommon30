@@ -1,0 +1,13 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "rec",
+    "fields": [
+      { "type": "Time", "name": "time", "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime", "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" } },
+      { "type": "Quantity", "name": "speed", "optional": true, "definition": "http://sweet.jpl.nasa.gov/2.0/humanTransportAir.owl#GroundSpeed", "uom": { "code": "m/s" } },
+      { "name": "other", "href": "http://example.org/components/other.json" }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": "," }
+}

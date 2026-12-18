@@ -2,6 +2,7 @@ package org.opengis.cite.swecommon30.jsonschema;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -101,7 +102,8 @@ public class JsonArraySizeEncodingRuleTest {
                     } else if (href != null && (count == null || !count.isNumber())) {
                         unresolved.add(String.format("  %s: elementCount %s does not resolve to a JSON Number in "
                                 + "the values", location, href));
-                    } else if (href != null && count.asInt() != value.size()) {
+                    } else if (href != null && !(count.canConvertToExactIntegral()
+                            && count.bigIntegerValue().equals(BigInteger.valueOf(value.size())))) {
                         violations.add(String.format("%s: A.81: elementCount %s gives the array size %s, but the "
                                 + "JSON Array has %d elements", location, href, count, value.size()));
                     }

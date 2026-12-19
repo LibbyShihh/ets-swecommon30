@@ -1,0 +1,13 @@
+{
+  "type": "DataArray",
+  "elementCount": { "type": "Count", "value": 2 },
+  "elementType": {
+    "type": "DataChoice",
+    "name": "reading",
+    "items": [
+      { "type": "Quantity", "name": "TEMP", "definition": "http://mmisw.org/ont/cf/parameter/air_temperature", "uom": { "code": "Cel" } },
+      { "type": "Quantity", "name": "WIND", "definition": "http://mmisw.org/ont/cf/parameter/wind_speed", "uom": { "code": "km/h" } }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": "," }
+}

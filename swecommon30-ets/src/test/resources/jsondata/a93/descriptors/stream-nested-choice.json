@@ -1,0 +1,47 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "rec",
+    "fields": [
+      { "type": "Time", "name": "time", "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime", "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" } },
+      {
+        "type": "DataChoice",
+        "name": "status",
+        "items": [
+          { "type": "Boolean", "name": "ok", "definition": "http://example.org/def/ok" },
+          { "type": "Count", "name": "code", "definition": "http://example.org/def/code" }
+        ]
+      },
+      {
+        "type": "DataArray",
+        "name": "list",
+        "elementCount": { "type": "Count", "value": 2 },
+        "elementType": {
+          "type": "DataChoice",
+          "name": "entry",
+          "items": [
+            { "type": "Quantity", "name": "a", "definition": "http://example.org/def/a", "uom": { "code": "m" } },
+            { "type": "Count", "name": "b", "definition": "http://example.org/def/b" }
+          ]
+        }
+      },
+      {
+        "type": "DataChoice",
+        "name": "outer",
+        "items": [
+          {
+            "type": "DataChoice",
+            "name": "sub",
+            "items": [
+              { "type": "Quantity", "name": "x", "definition": "http://example.org/def/x", "uom": { "code": "m" } },
+              { "type": "Text", "name": "y", "definition": "http://example.org/def/y" }
+            ]
+          },
+          { "type": "Boolean", "name": "flag", "definition": "http://example.org/def/flag" }
+        ]
+      }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": "," }
+}

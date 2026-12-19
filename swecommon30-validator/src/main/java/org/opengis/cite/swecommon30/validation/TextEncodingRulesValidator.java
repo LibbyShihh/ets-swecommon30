@@ -245,6 +245,8 @@ public class TextEncodingRulesValidator {
     private void scalar(String type, String location) {
         String token = token();
         String number = ".".equals(decimalSeparator) ? token : token.replace(decimalSeparator, ".");
+        boolean isDouble = (".".equals(decimalSeparator) || !token.contains("."))
+                && XS_DOUBLE.matcher(number).matches();
         String expected;
         switch (type) {
         case "Boolean":
@@ -258,10 +260,10 @@ public class TextEncodingRulesValidator {
             expected = isInt(token) ? null : "an xs:int";
             break;
         case "Quantity":
-            expected = XS_DOUBLE.matcher(number).matches() ? null : "an xs:double";
+            expected = isDouble ? null : "an xs:double";
             break;
         default: // Time
-            expected = isDateOrDateTime(number) || XS_DOUBLE.matcher(number).matches() ? null
+            expected = isDateOrDateTime(number) || isDouble ? null
                     : "an xs:dateTime, xs:date or xs:double";
             break;
         }

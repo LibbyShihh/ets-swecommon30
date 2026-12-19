@@ -34,10 +34,11 @@ public class TextOptionalFieldMarkerPresentTest {
 
     private static final Set<String> BLOCK_TYPES = Set.of("DataStream", "DataArray", "Matrix");
 
-    private static final Pattern FLAG_VIOLATION = Pattern
-            .compile("^line \\d+, column \\d+, [^:]*: expected the optional field flag 'Y' or 'N'; found .*");
+    private static final Pattern FLAG_VIOLATION = Pattern.compile(
+            "^line \\d+, column \\d+, [^:]*: expected the optional field flag 'Y' or 'N'; found .*", Pattern.DOTALL);
 
-    private static final Pattern GRAMMAR_STOP = Pattern.compile("^line \\d+, column \\d+, [^:]*: expected the .*");
+    private static final Pattern GRAMMAR_STOP = Pattern.compile("^line \\d+, column \\d+, [^:]*: expected the .*",
+            Pattern.DOTALL);
 
     private File testSubjectFile;
 

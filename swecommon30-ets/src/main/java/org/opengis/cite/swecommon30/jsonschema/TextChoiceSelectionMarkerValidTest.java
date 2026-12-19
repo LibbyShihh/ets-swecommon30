@@ -34,11 +34,13 @@ public class TextChoiceSelectionMarkerValidTest {
 
     private static final Set<String> BLOCK_TYPES = Set.of("DataStream", "DataArray", "Matrix");
 
-    private static final Pattern CHOICE_VIOLATION = Pattern.compile(
-            "^line \\d+, column \\d+, [^:]*: expected the name of one of the DataChoice's items .*", Pattern.DOTALL);
+    // The location is built from descriptor names, which may hold ':', so it runs to the first ": expected ".
+    private static final String LOCATION = "^line \\d+, column \\d+, (?:(?!: expected ).)*: expected ";
 
-    private static final Pattern GRAMMAR_STOP = Pattern.compile("^line \\d+, column \\d+, [^:]*: expected the .*",
-            Pattern.DOTALL);
+    private static final Pattern CHOICE_VIOLATION = Pattern.compile(
+            LOCATION + "the name of one of the DataChoice's items .*", Pattern.DOTALL);
+
+    private static final Pattern GRAMMAR_STOP = Pattern.compile(LOCATION + "the .*", Pattern.DOTALL);
 
     private File testSubjectFile;
 

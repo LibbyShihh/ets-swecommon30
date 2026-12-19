@@ -6,6 +6,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.text.ParseException;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -105,7 +107,8 @@ public class TextGeometryValidTest {
         // Each Geometry is read as a Quantity with an empty decimal separator, which no token passes,
         // so the validator reports every geometry token with its position.
         ObjectNode probe = descriptor.deepCopy();
-        probeGeometries(probe);
+        Map<JsonNode, JsonNode> probedGeometries = new IdentityHashMap<>();
+        probeGeometries(probe, descriptor, probedGeometries);
         ((ObjectNode) probe.get("encoding")).put("decimalSeparator", "");
         List<String> violations = new ArrayList<>();
         Map<String, String> unchecked = new LinkedHashMap<>();
@@ -120,12 +123,13 @@ public class TextGeometryValidTest {
             if (!m.matches()) {
                 continue;
             }
-            JsonNode component = resolve(descriptor, m.group(2));
-            if (component == null || !"Geometry".equals(component.path("type").asText())) {
+            StringBuilder location = new StringBuilder();
+            JsonNode component = probedGeometries.get(resolve(probe, descriptor, m.group(2), location));
+            if (component == null) {
                 continue;
             }
             geometries++;
-            String at = m.group(1) + ", " + m.group(2);
+            String at = m.group(1) + ", " + location;
             int dimension;
             try {
                 dimension = wktValidator.dimension(unescape(m.group(3)));
@@ -179,25 +183,36 @@ public class TextGeometryValidTest {
         }
     }
 
-    private void probeGeometries(JsonNode component) {
+    private void probeGeometries(JsonNode component, JsonNode original, Map<JsonNode, JsonNode> probedGeometries) {
         if (component == null || !component.isObject()) {
             return;
         }
         for (String members : List.of("fields", "coordinates", "items")) {
             JsonNode list = component.path(members);
+            Set<String> names = new HashSet<>();
             for (int i = 0; i < list.size(); i++) {
-                if (isGeometry(list.get(i))) {
-                    ((ArrayNode) list).set(i, probeFor(list.get(i)));
+                JsonNode member = list.get(i);
+                if (isGeometry(member)) {
+                    member = probeFor(member);
+                    ((ArrayNode) list).set(i, member);
+                    probedGeometries.put(member, original.path(members).get(i));
                 } else {
-                    probeGeometries(list.get(i));
+                    probeGeometries(member, original.path(members).get(i), probedGeometries);
+                }
+                // field and coordinate names are not in the data, so an empty or repeated one is replaced by its position
+                String name = member.path("name").asText();
+                if (!"items".equals(members) && member.isObject() && (name.isEmpty() || !names.add(name))) {
+                    ((ObjectNode) member).put("name", "#" + i);
                 }
             }
         }
         JsonNode elementType = component.get("elementType");
         if (isGeometry(elementType)) {
-            ((ObjectNode) component).set("elementType", probeFor(elementType));
+            JsonNode probed = probeFor(elementType);
+            ((ObjectNode) component).set("elementType", probed);
+            probedGeometries.put(probed, original.get("elementType"));
         } else {
-            probeGeometries(elementType);
+            probeGeometries(elementType, original.get("elementType"), probedGeometries);
         }
     }
 
@@ -209,13 +224,18 @@ public class TextGeometryValidTest {
         return ((ObjectNode) geometry.deepCopy()).put("type", "Quantity");
     }
 
-    /** The component a validator location such as "values[2].detection.geom" points to, or null. */
-    private JsonNode resolve(JsonNode descriptor, String location) {
+    /**
+     * The probe component a validator location such as "values[2].detection.#1" points to, or null; shown gets the
+     * same location with the descriptor's own names.
+     */
+    private JsonNode resolve(JsonNode probe, JsonNode descriptor, String location, StringBuilder shown) {
         if (!location.startsWith("values")) {
             return null;
         }
-        JsonNode current = descriptor;
+        JsonNode current = probe;
+        JsonNode original = descriptor;
         int i = "values".length();
+        shown.append("values");
         while (i < location.length() && current != null) {
             if (location.charAt(i) == '[') {
                 int end = location.indexOf(']', i);
@@ -223,13 +243,21 @@ public class TextGeometryValidTest {
                     return null;
                 }
                 current = current.get("elementType");
+                original = original.get("elementType");
+                shown.append(location, i, end + 1);
                 i = end + 1;
             } else if (location.charAt(i) == '.') {
                 int end = i + 1;
                 while (end < location.length() && location.charAt(end) != '.' && location.charAt(end) != '[') {
                     end++;
                 }
-                current = member(current, location.substring(i + 1, end));
+                String pointer = member(current, location.substring(i + 1, end));
+                if (pointer == null) {
+                    return null;
+                }
+                current = current.at(pointer);
+                original = original.at(pointer);
+                shown.append('.').append(original.path("name").asText());
                 i = end;
             } else {
                 return null;
@@ -238,15 +266,18 @@ public class TextGeometryValidTest {
         return current;
     }
 
-    private JsonNode member(JsonNode component, String name) {
+    /** The member a location segment names; for a choice, the last item of that name, which the validator selects. */
+    private String member(JsonNode component, String name) {
+        String pointer = null;
         for (String members : List.of("fields", "coordinates", "items")) {
-            for (JsonNode member : component.path(members)) {
-                if (name.equals(member.path("name").asText())) {
-                    return member;
+            JsonNode list = component.path(members);
+            for (int i = 0; i < list.size(); i++) {
+                if (name.equals(list.get(i).path("name").asText())) {
+                    pointer = "/" + members + "/" + i;
                 }
             }
         }
-        return null;
+        return pointer;
     }
 
     private String unescape(String token) {

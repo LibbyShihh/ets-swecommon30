@@ -189,7 +189,7 @@ public class WktGeometryValidator {
             for (int end : ends) {
                 int s = skip(end);
                 if (s == end) {
-                    fail(end, "white space then a number");
+                    fail(end, "a space then a number");
                 } else {
                     next.addAll(numberEnds(s));
                 }
@@ -242,7 +242,7 @@ public class WktGeometryValidator {
     }
 
     private int skip(int i) {
-        while (i < wkt.length() && Character.isWhitespace(wkt.charAt(i))) {
+        while (i < wkt.length() && wkt.charAt(i) == ' ') {
             i++;
         }
         return i;

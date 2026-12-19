@@ -214,7 +214,12 @@ public class TextEncodingRulesValidator {
     /** Clause 10.3.5: choice-values, the selected item's name then its values. */
     private void choice(JsonNode component, String location) {
         Map<String, JsonNode> items = new LinkedHashMap<>();
-        component.path("items").forEach(item -> items.put(item.path("name").asText(), item));
+        for (JsonNode item : component.path("items")) {
+            // an item without a name cannot be selected
+            if (!item.path("name").asText().isEmpty()) {
+                items.put(item.path("name").asText(), item);
+            }
+        }
         String name = token();
         if (!items.containsKey(name)) {
             pos = tokenStart;

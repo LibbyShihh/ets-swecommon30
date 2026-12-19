@@ -1,0 +1,43 @@
+{
+  "type": "DataStream",
+  "label": "Feature Detections",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "detection",
+    "fields": [
+      {
+        "type": "Time",
+        "name": "time",
+        "label": "Time",
+        "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+        "referenceFrame": "http://www.opengis.net/def/trs/OGC/0/GPS",
+        "uom": {
+          "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      {
+        "type": "Category",
+        "name": "type",
+        "label": "Feature Type",
+        "definition": "http://www.opengis.net/def/featureType",
+        "codeSpace": "http://x-myorg.net/def/VehicleTypes"
+      },
+      {
+        "type": "Geometry",
+        "definition": "http://www.opengis.net/def/property/OGC/0/Geometry",
+        "srs": "http://127.0.0.1:8794/defs/nope.xml",
+        "constraint": {
+          "geomTypes": [
+            "Point",
+            "Polygon"
+          ]
+        }
+      }
+    ]
+  },
+  "encoding": {
+    "type": "TextEncoding",
+    "blockSeparator": ";\n",
+    "tokenSeparator": ";"
+  }
+}

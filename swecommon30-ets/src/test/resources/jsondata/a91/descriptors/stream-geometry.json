@@ -1,0 +1,5 @@
+{
+  "type": "DataStream",
+  "elementType": { "type": "Geometry", "name": "shape", "definition": "http://www.opengis.net/def/property/OGC/0/Geometry", "srs": "http://www.opengis.net/def/crs/EPSG/0/4326" },
+  "encoding": { "type": "TextEncoding", "tokenSeparator": "|", "blockSeparator": ";" }
+}

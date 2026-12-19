@@ -72,7 +72,8 @@ public class TextEncodingRulesValidator {
     /**
      * Reads the values block along its descriptor. Each scalar value of the wrong type is reported
      * and the walk goes on; the first place where the block leaves the grammar is reported and ends
-     * the walk, as does a component given by href, which is reported as unchecked.
+     * the walk, as does a component given by href, which is reported as unchecked. A missing or empty
+     * separator is reported as unchecked and nothing is read.
      *
      * @param descriptor DataStream, DataArray or Matrix with a TextEncoding
      * @param text the text encoded values block
@@ -91,6 +92,18 @@ public class TextEncodingRulesValidator {
         decimalSeparator = encoding.path("decimalSeparator").asText(".");
         tokenSeparatorPattern = separatorPattern(tokenSeparator);
         blockSeparatorPattern = separatorPattern(blockSeparator);
+
+        boolean separatorsUsable = true;
+        for (String separator : List.of("tokenSeparator", "blockSeparator")) {
+            if (encoding.path(separator).asText().isEmpty()) {
+                unchecked.put("encoding " + separator,
+                        "missing or empty, so the data block cannot be split into values");
+                separatorsUsable = false;
+            }
+        }
+        if (!separatorsUsable) {
+            return;
+        }
 
         if (collapseWhiteSpaces) {
             Matcher m = Pattern.compile(WHITE_SPACE).matcher(text);

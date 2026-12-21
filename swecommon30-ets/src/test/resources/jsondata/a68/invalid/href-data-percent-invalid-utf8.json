@@ -1,0 +1,17 @@
+{
+  "type": "DataArray",
+  "definition": "http://sensorml.com/ont/swe/property/Table",
+  "label": "Names",
+  "elementType": {
+    "name": "label",
+    "type": "Text",
+    "definition": "http://sensorml.com/ont/swe/property/Name",
+    "label": "Name"
+  },
+  "encoding": {
+    "type": "JSONEncoding"
+  },
+  "values": {
+    "href": "data:application/json,%5B%22a%FFb%22%5D"
+  }
+}

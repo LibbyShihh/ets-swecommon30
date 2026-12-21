@@ -1,11 +1,11 @@
 package org.opengis.cite.swecommon30.jsonschema;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.net.ProxySelector;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URLDecoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -178,9 +178,7 @@ public class JsonEncodingRulesAppliedTest {
             String header = href.substring("data:".length(), comma).toLowerCase(Locale.ROOT);
             String data = href.substring(comma + 1);
             try {
-                body = header.endsWith(";base64") ? Base64.getDecoder().decode(data)
-                        : URLDecoder.decode(data.replace("+", "%2B"), StandardCharsets.UTF_8)
-                                .getBytes(StandardCharsets.UTF_8);
+                body = header.endsWith(";base64") ? Base64.getDecoder().decode(data) : percentDecode(data);
             } catch (IllegalArgumentException e) {
                 unchecked.put("values " + href, "its data could not be decoded: " + detailMessage(e));
                 return null;
@@ -265,6 +263,26 @@ public class JsonEncodingRulesAppliedTest {
 
     private String dataValidationError(String abstractTest, String conformancePath, String detail) {
         return String.format("Data validation failure [%s %s]: %s", abstractTest, conformancePath, detail);
+    }
+
+    /** The bytes of percent-encoded data (RFC 3986 section 2.1), kept as they are so A.82 sees ill-formed UTF-8. */
+    private static byte[] percentDecode(String data) {
+        byte[] encoded = data.getBytes(StandardCharsets.UTF_8);
+        ByteArrayOutputStream decoded = new ByteArrayOutputStream(encoded.length);
+        for (int i = 0; i < encoded.length; i++) {
+            if (encoded[i] != '%') {
+                decoded.write(encoded[i]);
+                continue;
+            }
+            int high = i + 2 < encoded.length ? Character.digit(encoded[i + 1], 16) : -1;
+            int low = i + 2 < encoded.length ? Character.digit(encoded[i + 2], 16) : -1;
+            if (high < 0 || low < 0) {
+                throw new IllegalArgumentException("'%' at position " + i + " is not followed by two hex digits");
+            }
+            decoded.write(high * 16 + low);
+            i += 2;
+        }
+        return decoded.toByteArray();
     }
 
     private String detailMessage(Exception exception) {

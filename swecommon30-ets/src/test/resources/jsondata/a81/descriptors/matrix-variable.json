@@ -1,0 +1,11 @@
+{
+  "type": "Matrix",
+  "label": "Point list",
+  "elementType": {
+    "name": "row",
+    "type": "Matrix",
+    "elementCount": { "type": "Count", "value": 2 },
+    "elementType": { "name": "coef", "type": "Quantity", "definition": "http://example.org/def/coordinate", "uom": { "code": "m" } }
+  },
+  "encoding": { "type": "JSONEncoding" }
+}

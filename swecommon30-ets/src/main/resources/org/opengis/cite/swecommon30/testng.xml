@@ -63,6 +63,7 @@
       <class name="org.opengis.cite.swecommon30.jsonschema.RecordEncodingRuleTest" />
       <class name="org.opengis.cite.swecommon30.jsonschema.JsonChoiceEncodingRuleTest" />
       <class name="org.opengis.cite.swecommon30.jsonschema.JsonArrayEncodingRuleTest" />
+      <class name="org.opengis.cite.swecommon30.jsonschema.JsonArraySizeEncodingRuleTest" />
     </classes>
   </test>
   <test name="A.17 JSON Encoding Rules (/conf/json-encoding-rules)">

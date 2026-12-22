@@ -239,7 +239,12 @@ public class TextEncodingRulesValidator {
         boolean fixed = size.isNumber();
         int count;
         if (fixed) {
-            count = size.asInt();
+            if (!size.canConvertToExactIntegral() || size.bigIntegerValue().signum() < 0
+                    || size.bigIntegerValue().compareTo(INT_MAX) > 0) {
+                mismatch(location, "the elements of the fixed size " + type + ", but its elementCount " + size
+                        + " is not a non-negative xs:int");
+            }
+            count = size.intValue();
         } else {
             String token = token();
             if (!XS_INT.matcher(token).matches() || new BigInteger(token).signum() < 0
@@ -272,7 +277,7 @@ public class TextEncodingRulesValidator {
             break;
         case "Text":
         case "Category":
-            expected = null;
+            expected = token.codePoints().allMatch(TextEncodingRulesValidator::isXmlChar) ? null : "an xs:string";
             break;
         case "Count":
             expected = isInt(token) ? null : "an xs:int";
@@ -391,7 +396,16 @@ public class TextEncodingRulesValidator {
     }
 
     private static String escape(String s) {
-        return s.replace("\\", "\\\\").replace("\t", "\\t").replace("\n", "\\n").replace("\r", "\\r");
+        StringBuilder sb = new StringBuilder();
+        s.replace("\\", "\\\\").replace("\t", "\\t").replace("\n", "\\n").replace("\r", "\\r").codePoints()
+                .forEach(c -> sb.append(isXmlChar(c) ? new String(Character.toChars(c)) : String.format("\\u%04X", c)));
+        return sb.toString();
+    }
+
+    /** The Char production of XML 1.0, the characters of xs:string. */
+    private static boolean isXmlChar(int c) {
+        return c == 0x9 || c == 0xA || c == 0xD || (c >= 0x20 && c <= 0xD7FF) || (c >= 0xE000 && c <= 0xFFFD)
+                || (c >= 0x10000 && c <= 0x10FFFF);
     }
 
     private static final class GrammarStop extends RuntimeException {

@@ -1,0 +1,13 @@
+{
+  "type": "Matrix",
+  "definition": "http://sweet.jpl.nasa.gov/2.0/physPressure.owl#Stress",
+  "elementCount": { "value": 3 },
+  "elementType": {
+    "type": "Matrix",
+    "name": "row",
+    "definition": "http://sweet.jpl.nasa.gov/2.0/info.owl#Row",
+    "elementCount": { "value": 3 },
+    "elementType": { "type": "Quantity", "name": "coef", "definition": "http://sweet.jpl.nasa.gov/2.0/mathVector.owl#Coordinate", "uom": { "code": "MPa" } }
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": " ", "tokenSeparator": "," }
+}

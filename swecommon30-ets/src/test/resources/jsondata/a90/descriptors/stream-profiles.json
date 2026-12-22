@@ -1,0 +1,24 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "profileData",
+    "fields": [
+      { "type": "Time", "name": "time", "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime", "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" } },
+      {
+        "type": "DataArray",
+        "name": "profilePoints",
+        "definition": "http://sweet.jpl.nasa.gov/2.0/info.owl#Profile",
+        "elementType": {
+          "type": "DataRecord",
+          "name": "point",
+          "fields": [
+            { "type": "Quantity", "name": "depth", "definition": "http://mmisw.org/ont/cf/parameter/depth", "uom": { "code": "m" } },
+            { "type": "Quantity", "name": "salinity", "definition": "http://mmisw.org/ont/cf/parameter#sea_water_salinity", "uom": { "code": "[ppth]" } }
+          ]
+        }
+      }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "@@\n", "tokenSeparator": "," }
+}

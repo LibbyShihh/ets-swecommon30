@@ -1,0 +1,6 @@
+{
+  "type": "DataRecord",
+  "fields": [
+    { "type": "Quantity", "name": "temp", "definition": "http://mmisw.org/ont/cf/parameter/air_temperature", "uom": { "code": "Cel" } }
+  ]
+}

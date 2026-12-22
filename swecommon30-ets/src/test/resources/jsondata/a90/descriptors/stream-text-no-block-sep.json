@@ -1,0 +1,5 @@
+{
+  "type": "DataStream",
+  "elementType": { "type": "Text", "name": "note", "definition": "http://example.org/def/note" },
+  "encoding": { "type": "TextEncoding", "tokenSeparator": "|" }
+}

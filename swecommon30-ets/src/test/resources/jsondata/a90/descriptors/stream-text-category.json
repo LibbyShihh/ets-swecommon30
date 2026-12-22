@@ -1,0 +1,12 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "record",
+    "fields": [
+      { "type": "Text", "name": "text", "definition": "http://example.org/def/text" },
+      { "type": "Category", "name": "category", "definition": "http://example.org/def/cat" }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": "," }
+}

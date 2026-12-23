@@ -1,0 +1,14 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "visit",
+    "fields": [
+      { "type": "Time", "name": "time", "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime", "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" } },
+      { "type": "Text", "name": "name", "definition": "http://example.org/def/name" },
+      { "type": "Count", "name": "age", "definition": "http://example.org/def/age" },
+      { "type": "Text", "name": "city", "definition": "http://example.org/def/city" }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "tokenSeparator": ",", "blockSeparator": ";" }
+}

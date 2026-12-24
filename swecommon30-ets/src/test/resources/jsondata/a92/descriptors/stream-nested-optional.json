@@ -1,0 +1,48 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "rec",
+    "fields": [
+      { "type": "Quantity", "name": "first", "optional": true, "definition": "http://example.org/def/first", "uom": { "code": "m" } },
+      { "type": "Time", "name": "time", "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime", "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" } },
+      {
+        "type": "DataRecord",
+        "name": "inner",
+        "optional": true,
+        "fields": [
+          { "type": "Quantity", "name": "a", "optional": true, "definition": "http://example.org/def/a", "uom": { "code": "m" } },
+          { "type": "Count", "name": "b", "definition": "http://example.org/def/b" }
+        ]
+      },
+      {
+        "type": "DataArray",
+        "name": "list",
+        "elementCount": { "type": "Count", "value": 2 },
+        "elementType": {
+          "type": "DataRecord",
+          "name": "pt",
+          "fields": [
+            { "type": "Quantity", "name": "x", "optional": true, "definition": "http://example.org/def/x", "uom": { "code": "m" } }
+          ]
+        }
+      },
+      {
+        "type": "DataChoice",
+        "name": "pick",
+        "items": [
+          {
+            "type": "DataRecord",
+            "name": "rec",
+            "fields": [
+              { "type": "Count", "name": "z", "optional": true, "definition": "http://example.org/def/z" }
+            ]
+          },
+          { "type": "Boolean", "name": "none", "definition": "http://example.org/def/none" }
+        ]
+      },
+      { "type": "Text", "name": "last", "optional": true, "definition": "http://example.org/def/last" }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "tokenSeparator": ",", "blockSeparator": "\n" }
+}

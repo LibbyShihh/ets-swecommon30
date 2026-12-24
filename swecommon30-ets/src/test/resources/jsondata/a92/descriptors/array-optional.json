@@ -1,0 +1,13 @@
+{
+  "type": "DataArray",
+  "elementCount": { "type": "Count", "value": 3 },
+  "elementType": {
+    "type": "DataRecord",
+    "name": "entry",
+    "fields": [
+      { "type": "Count", "name": "id", "definition": "http://example.org/def/id" },
+      { "type": "Text", "name": "note", "optional": true, "definition": "http://example.org/def/note" }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "tokenSeparator": ",", "blockSeparator": "\n" }
+}

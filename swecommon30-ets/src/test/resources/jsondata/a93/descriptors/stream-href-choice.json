@@ -1,0 +1,19 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "rec",
+    "fields": [
+      {
+        "type": "DataChoice",
+        "name": "kind",
+        "items": [
+          { "type": "Quantity", "name": "A", "definition": "http://example.org/def/a", "uom": { "code": "m" } },
+          { "type": "Count", "name": "B", "definition": "http://example.org/def/b" }
+        ]
+      },
+      { "name": "msg", "href": "http://example.org/components/message-choice.json" }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": "," }
+}

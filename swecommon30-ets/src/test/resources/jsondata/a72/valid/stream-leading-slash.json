@@ -1,0 +1,81 @@
+{
+  "type": "DataStream",
+  "label": "Video Stream",
+  "elementType": {
+    "name": "sample",
+    "type": "DataRecord",
+    "fields": [
+      {
+        "name": "time",
+        "type": "Time",
+        "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+        "label": "Sampling Time",
+        "uom": {
+          "code": "s"
+        }
+      },
+      {
+        "name": "img",
+        "type": "DataArray",
+        "definition": "http://example.org/def/img",
+        "elementCount": {
+          "definition": "http://example.org/def/size",
+          "value": 4
+        },
+        "elementType": {
+          "name": "row",
+          "type": "DataArray",
+          "definition": "http://example.org/def/row",
+          "elementCount": {
+            "definition": "http://example.org/def/size",
+            "value": 4
+          },
+          "elementType": {
+            "name": "pixel",
+            "type": "DataRecord",
+            "fields": [
+              {
+                "name": "red",
+                "type": "Count",
+                "definition": "http://example.org/def/red",
+                "label": "red"
+              },
+              {
+                "name": "green",
+                "type": "Count",
+                "definition": "http://example.org/def/green",
+                "label": "green"
+              },
+              {
+                "name": "blue",
+                "type": "Count",
+                "definition": "http://example.org/def/blue",
+                "label": "blue"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "encoding": {
+    "type": "BinaryEncoding",
+    "byteOrder": "bigEndian",
+    "byteEncoding": "raw",
+    "members": [
+      {
+        "type": "Component",
+        "ref": "/time",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Block",
+        "ref": "/img",
+        "compression": "http://example.org/def/H264"
+      }
+    ]
+  },
+  "values": {
+    "href": "http://example.org/data.bin"
+  }
+}

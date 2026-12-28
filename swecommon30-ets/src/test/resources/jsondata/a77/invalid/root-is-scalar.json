@@ -1,0 +1,33 @@
+{
+  "type": "DataArray",
+  "definition": "http://example.org/def/profile",
+  "label": "Depth Profile",
+  "elementCount": {
+    "definition": "http://example.org/def/size",
+    "value": 4
+  },
+  "elementType": {
+    "name": "depth",
+    "type": "Quantity",
+    "definition": "http://example.org/def/depth",
+    "label": "depth",
+    "uom": {
+      "code": "m"
+    }
+  },
+  "encoding": {
+    "type": "BinaryEncoding",
+    "byteOrder": "bigEndian",
+    "byteEncoding": "raw",
+    "members": [
+      {
+        "type": "Block",
+        "ref": "depth",
+        "compression": "http://example.org/def/H264"
+      }
+    ]
+  },
+  "values": {
+    "href": "http://example.org/data.bin"
+  }
+}

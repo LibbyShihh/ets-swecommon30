@@ -1,0 +1,8 @@
+{
+  "type": "Quantity",
+  "definition": "http://example.org/def/x",
+  "label": "x",
+  "uom": {
+    "code": "m"
+  }
+}

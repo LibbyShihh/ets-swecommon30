@@ -1,0 +1,39 @@
+{
+  "type": "DataStream",
+  "label": "Video Stream",
+  "elementType": {
+    "name": "sample",
+    "type": "DataRecord",
+    "fields": [
+      {
+        "name": "time",
+        "type": "Time",
+        "href": "#nowhere"
+      },
+      {
+        "name": "img",
+        "href": "http://example.org/img.json"
+      }
+    ]
+  },
+  "encoding": {
+    "type": "BinaryEncoding",
+    "byteOrder": "bigEndian",
+    "byteEncoding": "raw",
+    "members": [
+      {
+        "type": "Component",
+        "ref": "sample/time",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Block",
+        "ref": "sample/img",
+        "compression": "http://example.org/def/H264"
+      }
+    ]
+  },
+  "values": {
+    "href": "http://example.org/data.bin"
+  }
+}

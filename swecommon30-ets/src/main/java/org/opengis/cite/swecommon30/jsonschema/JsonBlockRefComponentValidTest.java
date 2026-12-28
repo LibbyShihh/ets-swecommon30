@@ -119,7 +119,7 @@ public class JsonBlockRefComponentValidTest {
                     if (component == null) {
                         unchecked.add(member + ": the path continues past a component given by href ("
                                 + resolution.getHref() + "), which is not resolved");
-                    } else if (!component.has("type") && BinaryEncodingRefResolver.isDataComponent(component)) {
+                    } else if (BinaryEncodingRefResolver.isGivenByHref(component)) {
                         unchecked.add(member + ": the component is given by href ("
                                 + component.get("href").asText() + "), which is not resolved");
                     } else if (!AGGREGATE_TYPES.contains(component.path("type").asText())) {

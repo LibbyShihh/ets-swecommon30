@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -19,10 +20,24 @@ import com.fasterxml.jackson.databind.JsonNode;
  */
 public final class BinaryEncodingRefResolver {
 
-    /** The types of AnyComponent in sweCommon.json. */
-    private static final Set<String> COMPONENT_TYPES = Set.of("Boolean", "Count", "Quantity", "Time", "Category",
-            "Text", "CountRange", "QuantityRange", "TimeRange", "CategoryRange", "DataRecord", "Vector", "DataArray",
-            "Matrix", "DataChoice", "Geometry");
+    /** The types of AnyComponent in sweCommon.json, each with the properties its schema requires. */
+    private static final Map<String, List<String>> REQUIRED_PROPERTIES = Map.ofEntries(
+            Map.entry("Boolean", List.of("definition", "label")),
+            Map.entry("Count", List.of("definition", "label")),
+            Map.entry("Quantity", List.of("definition", "label", "uom")),
+            Map.entry("Time", List.of("definition", "label", "uom")),
+            Map.entry("Category", List.of("definition", "label")),
+            Map.entry("Text", List.of("definition", "label")),
+            Map.entry("CountRange", List.of("definition", "label")),
+            Map.entry("QuantityRange", List.of("definition", "label", "uom")),
+            Map.entry("TimeRange", List.of("definition", "label", "uom")),
+            Map.entry("CategoryRange", List.of("definition", "label")),
+            Map.entry("DataRecord", List.of("fields")),
+            Map.entry("Vector", List.of("definition", "referenceFrame", "label", "coordinates")),
+            Map.entry("DataArray", List.of("elementType")),
+            Map.entry("Matrix", List.of("elementType")),
+            Map.entry("DataChoice", List.of("items")),
+            Map.entry("Geometry", List.of("srs", "definition", "label")));
 
     /** NameToken in basicTypes.json. */
     private static final Pattern NAME_TOKEN = Pattern.compile("[A-Za-z][A-Za-z0-9_\\-]*");
@@ -134,15 +149,23 @@ public final class BinaryEncodingRefResolver {
      * @return true for one of the component types, or for an object with a usable href
      */
     public static boolean isDataComponent(JsonNode node) {
-        return isInline(node) || isGivenByHref(node);
+        return REQUIRED_PROPERTIES.containsKey(node.path("type").asText()) || isGivenByHref(node);
     }
 
-    private static boolean isInline(JsonNode node) {
-        return COMPONENT_TYPES.contains(node.path("type").asText());
+    /**
+     * Tells whether a node only links to its component. A 'type' next to the href does not change that, unless the
+     * node is a complete component.
+     *
+     * @param node node a ref leads to
+     * @return true for an object with a usable href that is not a complete component itself
+     */
+    public static boolean isGivenByHref(JsonNode node) {
+        return node.path("href").isTextual() && !node.get("href").asText().isBlank() && !isComplete(node);
     }
 
-    private static boolean isGivenByHref(JsonNode node) {
-        return !isInline(node) && node.path("href").isTextual() && !node.get("href").asText().isBlank();
+    private static boolean isComplete(JsonNode node) {
+        List<String> required = REQUIRED_PROPERTIES.get(node.path("type").asText());
+        return required != null && required.stream().allMatch(node::has);
     }
 
     private static List<String> names(JsonNode ref) {
@@ -157,7 +180,7 @@ public final class BinaryEncodingRefResolver {
         }
         boolean isCoordinate = false;
         for (String name : names) {
-            JsonNode child = child(component, name);
+            JsonNode child = isGivenByHref(component) ? null : child(component, name);
             if (child == null) {
                 // A Vector coordinate is a Count, Quantity or Time, so nothing can be below it.
                 return isGivenByHref(component) && !isCoordinate

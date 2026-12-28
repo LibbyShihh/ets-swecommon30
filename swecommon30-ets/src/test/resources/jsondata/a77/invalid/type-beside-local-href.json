@@ -1,0 +1,45 @@
+{
+  "type": "DataStream",
+  "label": "Sensor Stream",
+  "elementType": {
+    "name": "sample",
+    "type": "DataRecord",
+    "fields": [
+      {
+        "name": "time",
+        "type": "Time",
+        "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+        "label": "Sampling Time",
+        "uom": {
+          "code": "s"
+        },
+        "id": "sampling-time"
+      },
+      {
+        "name": "img",
+        "type": "DataArray",
+        "href": "#sampling-time"
+      }
+    ]
+  },
+  "encoding": {
+    "type": "BinaryEncoding",
+    "byteOrder": "bigEndian",
+    "byteEncoding": "raw",
+    "members": [
+      {
+        "type": "Block",
+        "ref": "sample",
+        "compression": "http://example.org/def/H264"
+      },
+      {
+        "type": "Block",
+        "ref": "sample/img",
+        "compression": "http://example.org/def/H264"
+      }
+    ]
+  },
+  "values": {
+    "href": "http://example.org/data.bin"
+  }
+}

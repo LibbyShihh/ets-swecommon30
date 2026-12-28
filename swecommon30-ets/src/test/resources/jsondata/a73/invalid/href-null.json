@@ -1,0 +1,142 @@
+{
+  "type": "DataStream",
+  "label": "Sensor Stream",
+  "elementType": {
+    "name": "sample",
+    "type": "DataRecord",
+    "fields": [
+      {
+        "name": "flag",
+        "href": null
+      },
+      {
+        "name": "count",
+        "type": "Count",
+        "definition": "http://example.org/def/count",
+        "label": "count"
+      },
+      {
+        "name": "depth",
+        "type": "Quantity",
+        "definition": "http://example.org/def/depth",
+        "label": "depth",
+        "uom": {
+          "code": "m"
+        }
+      },
+      {
+        "name": "time",
+        "type": "Time",
+        "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+        "label": "Sampling Time",
+        "uom": {
+          "code": "s"
+        }
+      },
+      {
+        "name": "species",
+        "type": "Category",
+        "definition": "http://example.org/def/species",
+        "label": "species",
+        "codeSpace": "http://example.org/def/species-list"
+      },
+      {
+        "name": "note",
+        "type": "Text",
+        "definition": "http://example.org/def/note",
+        "label": "note"
+      },
+      {
+        "name": "countRange",
+        "type": "CountRange",
+        "definition": "http://example.org/def/countRange",
+        "label": "countRange"
+      },
+      {
+        "name": "depthRange",
+        "type": "QuantityRange",
+        "definition": "http://example.org/def/depthRange",
+        "label": "depthRange",
+        "uom": {
+          "code": "m"
+        }
+      },
+      {
+        "name": "period",
+        "type": "TimeRange",
+        "definition": "http://example.org/def/period",
+        "label": "period",
+        "uom": {
+          "code": "s"
+        }
+      },
+      {
+        "name": "eraRange",
+        "type": "CategoryRange",
+        "definition": "http://example.org/def/eraRange",
+        "label": "eraRange",
+        "codeSpace": "http://example.org/def/eras"
+      }
+    ]
+  },
+  "encoding": {
+    "type": "BinaryEncoding",
+    "byteOrder": "bigEndian",
+    "byteEncoding": "raw",
+    "members": [
+      {
+        "type": "Component",
+        "ref": "/flag",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Component",
+        "ref": "sample/count",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Component",
+        "ref": "/depth",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Component",
+        "ref": "sample/time",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Component",
+        "ref": "/species",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Component",
+        "ref": "sample/note",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Component",
+        "ref": "/countRange",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Component",
+        "ref": "sample/depthRange",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Component",
+        "ref": "/period",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Component",
+        "ref": "sample/eraRange",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      }
+    ]
+  },
+  "values": {
+    "href": "http://example.org/data.bin"
+  }
+}

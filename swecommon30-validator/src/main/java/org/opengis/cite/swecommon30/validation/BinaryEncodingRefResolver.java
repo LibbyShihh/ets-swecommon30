@@ -1,5 +1,7 @@
 package org.opengis.cite.swecommon30.validation;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -28,7 +30,10 @@ public final class BinaryEncodingRefResolver {
     private BinaryEncodingRefResolver() {
     }
 
-    /** Where a ref leads: exactly one of the three values is set. */
+    /**
+     * Where a ref leads: one of the three values is set, or both the component and the problem when the path has a
+     * name that is not a NameToken but still leads to a component.
+     */
     public static final class Resolution {
 
         private final JsonNode component;
@@ -53,7 +58,7 @@ public final class BinaryEncodingRefResolver {
             return href;
         }
 
-        /** Why the ref points to no component. */
+        /** Why the ref points to no component, or which name in it is not valid. */
         public String getProblem() {
             return problem;
         }
@@ -65,13 +70,18 @@ public final class BinaryEncodingRefResolver {
      * @param document root of the document, where the ids are looked up
      * @param elementType elementType of the block that holds the encoding, may be null
      * @param ref 'ref' of the Component or Block member, may be null
-     * @return the component, or the href or problem that stopped the search
+     * @return the component, or the href or problem that stopped the search; an invalid name is always a problem
      */
     public static Resolution resolve(JsonNode document, JsonNode elementType, JsonNode ref) {
         String syntaxProblem = syntaxProblem(ref);
-        if (syntaxProblem != null) {
+        if (ref == null || !ref.isTextual()) {
             return problem(syntaxProblem);
         }
+        Resolution followed = follow(document, elementType, ref);
+        return syntaxProblem == null ? followed : new Resolution(followed.component, null, syntaxProblem);
+    }
+
+    private static Resolution follow(JsonNode document, JsonNode elementType, JsonNode ref) {
         if (elementType == null || !elementType.isObject()) {
             return problem("the block has no elementType to point into");
         }
@@ -168,10 +178,19 @@ public final class BinaryEncodingRefResolver {
         Set<String> visited = new HashSet<>();
         JsonNode target = component;
         while (target != null && isGivenByHref(target) && target.get("href").asText().startsWith("#")) {
-            String id = target.get("href").asText().substring(1);
+            String id = decode(target.get("href").asText().substring(1));
             target = visited.add(id) ? componentWithId(document, id) : null;
         }
         return target;
+    }
+
+    /** Percent-decodes a URI fragment, where a '+' is not a space. A malformed fragment is returned as it is. */
+    private static String decode(String fragment) {
+        try {
+            return URLDecoder.decode(fragment.replace("+", "%2B"), StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            return fragment;
+        }
     }
 
     private static JsonNode componentWithId(JsonNode document, String id) {

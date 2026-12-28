@@ -98,6 +98,10 @@ public class JsonScalarRefComponentValidTest {
             for (int i = 0; i < blocks.size(); i++) {
                 JsonNode block = blocks.get(i);
                 JsonNode members = block.get("encoding").path("members");
+                if (isNotAnArray(members)) {
+                    violations.add(describe(type, block, i, blocks.size()) + " encoding.members is not an array");
+                    continue;
+                }
                 for (int m = 0; m < members.size(); m++) {
                     if (!isComponent(members.get(m))) {
                         continue;
@@ -105,7 +109,7 @@ public class JsonScalarRefComponentValidTest {
                     Resolution resolution = BinaryEncodingRefResolver.resolve(testSubject,
                             block.get("elementType"), members.get(m).get("ref"));
                     // A path that leads to no component is reported by A.72.
-                    if (resolution.getProblem() != null) {
+                    if (resolution.getProblem() != null && resolution.getComponent() == null) {
                         continue;
                     }
                     tested++;
@@ -115,7 +119,7 @@ public class JsonScalarRefComponentValidTest {
                     if (component == null) {
                         unchecked.add(member + ": the path continues past a component given by href ("
                                 + resolution.getHref() + "), which is not resolved");
-                    } else if (!component.has("type") && component.has("href")) {
+                    } else if (!component.has("type") && BinaryEncodingRefResolver.isDataComponent(component)) {
                         unchecked.add(member + ": the component is given by href ("
                                 + component.get("href").asText() + "), which is not resolved");
                     } else if (!SIMPLE_TYPES.contains(component.path("type").asText())) {
@@ -131,7 +135,10 @@ public class JsonScalarRefComponentValidTest {
         // An encoding object on its own has no data component tree to follow the paths in.
         if (BINARY_ENCODING.equals(typeNode.asText())) {
             JsonNode members = testSubject.path("members");
-            for (int m = 0; m < members.size(); m++) {
+            if (isNotAnArray(members)) {
+                violations.add("BinaryEncoding members is not an array");
+            }
+            for (int m = 0; members.isArray() && m < members.size(); m++) {
                 if (!isComponent(members.get(m))
                         || BinaryEncodingRefResolver.syntaxProblem(members.get(m).get("ref")) != null) {
                     continue;
@@ -159,6 +166,10 @@ public class JsonScalarRefComponentValidTest {
                             + "'ref' leads to a data component. Paths that lead nowhere are reported by A.72.",
                     abstractTest, conformancePath));
         }
+    }
+
+    private boolean isNotAnArray(JsonNode members) {
+        return !members.isMissingNode() && !members.isArray();
     }
 
     private boolean isComponent(JsonNode member) {

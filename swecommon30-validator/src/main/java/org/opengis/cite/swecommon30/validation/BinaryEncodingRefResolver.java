@@ -1,7 +1,10 @@
 package org.opengis.cite.swecommon30.validation;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 import com.fasterxml.jackson.databind.JsonNode;
 
@@ -13,6 +16,14 @@ import com.fasterxml.jackson.databind.JsonNode;
  * component's name, as in "row/pixel/band1", or with a '/' that stands for the root component, as in "/time".</p>
  */
 public final class BinaryEncodingRefResolver {
+
+    /** The types of AnyComponent in sweCommon.json. */
+    private static final Set<String> COMPONENT_TYPES = Set.of("Boolean", "Count", "Quantity", "Time", "Category",
+            "Text", "CountRange", "QuantityRange", "TimeRange", "CategoryRange", "DataRecord", "Vector", "DataArray",
+            "Matrix", "DataChoice", "Geometry");
+
+    /** NameToken in basicTypes.json. */
+    private static final Pattern NAME_TOKEN = Pattern.compile("[A-Za-z][A-Za-z0-9_\\-]*");
 
     private BinaryEncodingRefResolver() {
     }
@@ -49,13 +60,14 @@ public final class BinaryEncodingRefResolver {
     }
 
     /**
-     * Follows a ref to its component.
+     * Follows a ref to its component. An href to an id of the same document is followed, any other href is not opened.
      *
+     * @param document root of the document, where the ids are looked up
      * @param elementType elementType of the block that holds the encoding, may be null
      * @param ref 'ref' of the Component or Block member, may be null
      * @return the component, or the href or problem that stopped the search
      */
-    public static Resolution resolve(JsonNode elementType, JsonNode ref) {
+    public static Resolution resolve(JsonNode document, JsonNode elementType, JsonNode ref) {
         String syntaxProblem = syntaxProblem(ref);
         if (syntaxProblem != null) {
             return problem(syntaxProblem);
@@ -65,15 +77,16 @@ public final class BinaryEncodingRefResolver {
         }
         List<String> names = names(ref);
         boolean leadingSlash = ref.asText().startsWith("/");
-        boolean startsWithRoot = names.get(0).equals(elementType.path("name").asText());
+        boolean startsWithRoot = names.get(0).equals(elementType.path("name").textValue());
 
-        Resolution fromRootName = startsWithRoot ? walk(elementType, names.subList(1, names.size())) : null;
+        Resolution fromRootName = startsWithRoot
+                ? walk(document, elementType, names.subList(1, names.size())) : null;
         if (!leadingSlash) {
             return startsWithRoot ? fromRootName
                     : problem("the path does not start with the name of the root component, "
                             + describe(elementType));
         }
-        Resolution belowRoot = walk(elementType, names);
+        Resolution belowRoot = walk(document, elementType, names);
         if (fromRootName == null || belowRoot.component != null) {
             return belowRoot;
         }
@@ -93,7 +106,33 @@ public final class BinaryEncodingRefResolver {
         if (!ref.isTextual()) {
             return "the ref is not a string";
         }
-        return names(ref).stream().anyMatch(String::isBlank) ? "the path contains an empty component name" : null;
+        for (String name : names(ref)) {
+            if (name.isBlank()) {
+                return "the path contains an empty component name";
+            }
+            if (!NAME_TOKEN.matcher(name).matches()) {
+                return "'" + name + "' is not a valid component name";
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Tells whether a node is a data component, written in place or given by href.
+     *
+     * @param node node a ref leads to
+     * @return true for one of the component types, or for an object with a usable href
+     */
+    public static boolean isDataComponent(JsonNode node) {
+        return isInline(node) || isGivenByHref(node);
+    }
+
+    private static boolean isInline(JsonNode node) {
+        return COMPONENT_TYPES.contains(node.path("type").asText());
+    }
+
+    private static boolean isGivenByHref(JsonNode node) {
+        return !isInline(node) && node.path("href").isTextual() && !node.get("href").asText().isBlank();
     }
 
     private static List<String> names(JsonNode ref) {
@@ -101,17 +140,52 @@ public final class BinaryEncodingRefResolver {
         return Arrays.asList((path.startsWith("/") ? path.substring(1) : path).split("/", -1));
     }
 
-    private static Resolution walk(JsonNode root, List<String> names) {
-        JsonNode component = root;
+    private static Resolution walk(JsonNode document, JsonNode root, List<String> names) {
+        JsonNode component = followLocalHref(document, root);
+        if (component == null) {
+            return unknownId(root);
+        }
+        boolean isCoordinate = false;
         for (String name : names) {
             JsonNode child = child(component, name);
             if (child == null) {
-                return component.has("href") ? new Resolution(null, component.get("href").asText(), null)
+                // A Vector coordinate is a Count, Quantity or Time, so nothing can be below it.
+                return isGivenByHref(component) && !isCoordinate
+                        ? new Resolution(null, component.get("href").asText(), null)
                         : problem("no component named '" + name + "' in " + describe(component));
             }
-            component = child;
+            isCoordinate = "Vector".equals(component.path("type").asText());
+            component = followLocalHref(document, child);
+            if (component == null) {
+                return unknownId(child);
+            }
         }
         return new Resolution(component, null, null);
+    }
+
+    /** Returns the component itself unless its href is a '#id', and null when the '#id' leads to no component. */
+    private static JsonNode followLocalHref(JsonNode document, JsonNode component) {
+        Set<String> visited = new HashSet<>();
+        JsonNode target = component;
+        while (target != null && isGivenByHref(target) && target.get("href").asText().startsWith("#")) {
+            String id = target.get("href").asText().substring(1);
+            target = visited.add(id) ? componentWithId(document, id) : null;
+        }
+        return target;
+    }
+
+    private static JsonNode componentWithId(JsonNode document, String id) {
+        for (JsonNode node : document.findParents("id")) {
+            if (id.equals(node.get("id").textValue()) && isDataComponent(node)) {
+                return node;
+            }
+        }
+        return null;
+    }
+
+    private static Resolution unknownId(JsonNode component) {
+        return problem(describe(component) + " has the href '" + component.get("href").asText()
+                + "', which leads to no component in the document");
     }
 
     private static JsonNode child(JsonNode component, String name) {
@@ -125,7 +199,7 @@ public final class BinaryEncodingRefResolver {
         case "DataArray":
         case "Matrix":
             JsonNode elementType = component.path("elementType");
-            return name.equals(elementType.path("name").asText()) ? elementType : null;
+            return name.equals(elementType.path("name").textValue()) ? elementType : null;
         default:
             return null;
         }
@@ -133,7 +207,7 @@ public final class BinaryEncodingRefResolver {
 
     private static JsonNode named(JsonNode members, String name) {
         for (JsonNode member : members) {
-            if (name.equals(member.path("name").asText())) {
+            if (name.equals(member.path("name").textValue())) {
                 return member;
             }
         }

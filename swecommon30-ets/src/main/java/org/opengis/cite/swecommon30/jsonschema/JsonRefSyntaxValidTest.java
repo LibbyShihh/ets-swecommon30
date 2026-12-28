@@ -95,6 +95,10 @@ public class JsonRefSyntaxValidTest {
             for (int i = 0; i < blocks.size(); i++) {
                 JsonNode block = blocks.get(i);
                 JsonNode members = block.get("encoding").path("members");
+                if (isNotAnArray(members)) {
+                    violations.add(describe(type, block, i, blocks.size()) + " encoding.members is not an array");
+                    continue;
+                }
                 for (int m = 0; m < members.size(); m++) {
                     if (!isComponentOrBlock(members.get(m))) {
                         continue;
@@ -102,13 +106,15 @@ public class JsonRefSyntaxValidTest {
                     tested++;
                     String member = describe(type, block, i, blocks.size()) + " "
                             + describe(members.get(m), m);
-                    Resolution resolution = BinaryEncodingRefResolver.resolve(block.get("elementType"),
-                            members.get(m).get("ref"));
+                    Resolution resolution = BinaryEncodingRefResolver.resolve(testSubject,
+                            block.get("elementType"), members.get(m).get("ref"));
                     if (resolution.getProblem() != null) {
                         violations.add(member + ": " + resolution.getProblem());
                     } else if (resolution.getHref() != null) {
                         unchecked.add(member + ": the path continues past a component given by href ("
                                 + resolution.getHref() + "), which is not resolved");
+                    } else if (!BinaryEncodingRefResolver.isDataComponent(resolution.getComponent())) {
+                        violations.add(member + ": the object the path leads to is not a data component");
                     }
                 }
             }
@@ -117,7 +123,10 @@ public class JsonRefSyntaxValidTest {
         // An encoding object on its own has no data component tree to follow the paths in.
         if (BINARY_ENCODING.equals(typeNode.asText())) {
             JsonNode members = testSubject.path("members");
-            for (int m = 0; m < members.size(); m++) {
+            if (isNotAnArray(members)) {
+                violations.add("BinaryEncoding members is not an array");
+            }
+            for (int m = 0; members.isArray() && m < members.size(); m++) {
                 if (!isComponentOrBlock(members.get(m))) {
                     continue;
                 }
@@ -149,6 +158,10 @@ public class JsonRefSyntaxValidTest {
                             + "Component or Block member.",
                     abstractTest, conformancePath));
         }
+    }
+
+    private boolean isNotAnArray(JsonNode members) {
+        return !members.isMissingNode() && !members.isArray();
     }
 
     /** Requirement 72 is about the 'ref' of the "Component" or "Block" object. */

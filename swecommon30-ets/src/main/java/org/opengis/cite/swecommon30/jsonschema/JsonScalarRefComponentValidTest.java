@@ -102,8 +102,8 @@ public class JsonScalarRefComponentValidTest {
                     if (!isComponent(members.get(m))) {
                         continue;
                     }
-                    Resolution resolution = BinaryEncodingRefResolver.resolve(block.get("elementType"),
-                            members.get(m).get("ref"));
+                    Resolution resolution = BinaryEncodingRefResolver.resolve(testSubject,
+                            block.get("elementType"), members.get(m).get("ref"));
                     // A path that leads to no component is reported by A.72.
                     if (resolution.getProblem() != null) {
                         continue;

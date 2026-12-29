@@ -80,7 +80,8 @@ public class TextOptionalFieldMarkerPresentTest {
                     "Unable to read the test subject file: " + detailMessage(e)), e);
         }
 
-        JsonNode descriptor = EncodedValuesDescriptor.read(testContext, abstractTest, conformancePath);
+        JsonNode descriptor = EncodedValuesDescriptor.readWithExactDecimals(testContext, abstractTest,
+                conformancePath);
         if (!BLOCK_TYPES.contains(descriptor.path("type").asText())
                 || !"TextEncoding".equals(descriptor.path("encoding").path("type").asText())) {
             throw new SkipException(String.format(

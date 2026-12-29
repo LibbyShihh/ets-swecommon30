@@ -18,6 +18,7 @@ import org.testng.ITestContext;
 import org.testng.SkipException;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -29,6 +30,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public final class EncodedValuesDescriptor {
 
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
+    private static final ObjectMapper EXACT_DECIMAL_MAPPER = new ObjectMapper()
+            .enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS);
 
     // Follows http to https redirects, which ClientUtils.buildClient() does not.
     private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
@@ -50,6 +54,17 @@ public final class EncodedValuesDescriptor {
      * @return the descriptor, a JSON object with a type
      */
     public static JsonNode read(ITestContext testContext, String abstractTest, String conformancePath) {
+        return read(testContext, abstractTest, conformancePath, OBJECT_MAPPER);
+    }
+
+    /** Reads the descriptor as {@link #read} does, without rounding its decimal numbers. */
+    public static JsonNode readWithExactDecimals(ITestContext testContext, String abstractTest,
+            String conformancePath) {
+        return read(testContext, abstractTest, conformancePath, EXACT_DECIMAL_MAPPER);
+    }
+
+    private static JsonNode read(ITestContext testContext, String abstractTest, String conformancePath,
+            ObjectMapper objectMapper) {
         String descriptor = testContext.getSuite().getParameter(TestRunArg.DESCRIPTOR.toString());
         if (descriptor == null || descriptor.isBlank()) {
             throw new SkipException(String.format("Test skipped [%s %s]: No descriptor was provided, so the encoded "
@@ -100,7 +115,7 @@ public final class EncodedValuesDescriptor {
 
         JsonNode root;
         try {
-            root = OBJECT_MAPPER.readTree(body);
+            root = objectMapper.readTree(body);
         } catch (JsonProcessingException e) {
             throw incomplete(abstractTest, conformancePath, descriptor, "is not JSON: " + detailMessage(e));
         } catch (IOException e) {

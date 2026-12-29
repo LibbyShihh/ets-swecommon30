@@ -1,0 +1,17 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "record",
+    "fields": [
+      { "type": "Geometry", "name": "shape", "definition": "http://www.opengis.net/def/property/OGC/0/Geometry", "srs": "http://127.0.0.1:8794/defs/crs-2d.xml" },
+      {
+        "type": "DataArray",
+        "name": "counts",
+        "elementCount": { "type": "Count", "value": 0 },
+        "elementType": { "type": "Count", "name": "count", "definition": "http://example.org/def/count" }
+      }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": ";" }
+}

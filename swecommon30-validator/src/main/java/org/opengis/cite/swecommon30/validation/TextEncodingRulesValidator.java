@@ -1,5 +1,6 @@
 package org.opengis.cite.swecommon30.validation;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -27,6 +28,11 @@ public class TextEncodingRulesValidator {
 
     private static final Pattern XS_DOUBLE = Pattern
             .compile("[+-]?([0-9]+(\\.[0-9]*)?|\\.[0-9]+)([eE][+-]?[0-9]+)?|[+-]?INF|NaN");
+
+    private static final Pattern XS_DATE_OR_DATE_TIME = Pattern
+            .compile("-?([1-9][0-9]{3,}|0[0-9]{3})-[0-9]{2}-[0-9]{2}"
+                    + "(T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?))?"
+                    + "(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?");
 
     private static final String WHITE_SPACE = "[\\t\\n\\r ]*";
 
@@ -239,10 +245,10 @@ public class TextEncodingRulesValidator {
         boolean fixed = size.isNumber();
         int count;
         if (fixed) {
-            if (!size.canConvertToExactIntegral() || size.bigIntegerValue().signum() < 0
-                    || size.bigIntegerValue().compareTo(INT_MAX) > 0) {
+            if (!size.canConvertToExactIntegral() || size.decimalValue().signum() <= 0
+                    || size.decimalValue().compareTo(new BigDecimal(INT_MAX)) > 0) {
                 mismatch(location, "the elements of the fixed size " + type + ", but its elementCount " + size
-                        + " is not a non-negative xs:int");
+                        + " is not a positive xs:int");
             }
             count = size.intValue();
         } else {
@@ -305,8 +311,12 @@ public class TextEncodingRulesValidator {
     }
 
     private boolean isDateOrDateTime(String token) {
+        if (!XS_DATE_OR_DATE_TIME.matcher(token).matches()) {
+            return false;
+        }
         try {
-            QName type = DATATYPE_FACTORY.newXMLGregorianCalendar(token).getXMLSchemaType();
+            // the JDK parser rolls 24:00:00 over to the next day before it checks the date
+            QName type = DATATYPE_FACTORY.newXMLGregorianCalendar(token.replace("T24:", "T00:")).getXMLSchemaType();
             return DatatypeConstants.DATETIME.equals(type) || DatatypeConstants.DATE.equals(type);
         } catch (IllegalArgumentException | IllegalStateException e) {
             return false;

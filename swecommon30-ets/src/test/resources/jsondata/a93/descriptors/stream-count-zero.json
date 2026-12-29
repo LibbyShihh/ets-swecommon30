@@ -1,0 +1,17 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "record",
+    "fields": [
+      { "type": "DataChoice", "name": "reading", "items": [ { "type": "Quantity", "name": "TEMP", "definition": "http://mmisw.org/ont/cf/parameter/air_temperature", "uom": { "code": "Cel" } } ] },
+      {
+        "type": "DataArray",
+        "name": "counts",
+        "elementCount": { "type": "Count", "value": 0 },
+        "elementType": { "type": "Count", "name": "count", "definition": "http://example.org/def/count" }
+      }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": "," }
+}

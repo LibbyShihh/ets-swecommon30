@@ -82,7 +82,8 @@ public class TextChoiceSelectionMarkerValidTest {
                     "Unable to read the test subject file: " + detailMessage(e)), e);
         }
 
-        JsonNode descriptor = EncodedValuesDescriptor.read(testContext, abstractTest, conformancePath);
+        JsonNode descriptor = EncodedValuesDescriptor.readWithExactDecimals(testContext, abstractTest,
+                conformancePath);
         JsonNode encoding = descriptor.path("encoding");
         if (!BLOCK_TYPES.contains(descriptor.path("type").asText())
                 || !"TextEncoding".equals(encoding.path("type").asText())) {

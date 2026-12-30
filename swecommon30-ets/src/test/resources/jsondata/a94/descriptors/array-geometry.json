@@ -1,0 +1,15 @@
+{
+  "type": "DataArray",
+  "definition": "http://example.org/def/shapes",
+  "elementType": {
+    "type": "Geometry",
+    "name": "shape",
+    "definition": "http://www.opengis.net/def/property/OGC/0/Geometry",
+    "srs": "http://127.0.0.1:8794/defs/crs-2d.xml"
+  },
+  "encoding": {
+    "type": "TextEncoding",
+    "blockSeparator": "\n",
+    "tokenSeparator": ";"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "rec",
+    "fields": [
+      {
+        "type": "Geometry",
+        "name": "geom",
+        "definition": "http://www.opengis.net/def/property/OGC/0/Geometry",
+        "srs": "http://127.0.0.1:8794/defs/crs-2d.xml"
+      },
+      {
+        "name": "other",
+        "href": "http://example.org/components/other.json"
+      }
+    ]
+  },
+  "encoding": {
+    "type": "TextEncoding",
+    "blockSeparator": "\n",
+    "tokenSeparator": ";"
+  }
+}

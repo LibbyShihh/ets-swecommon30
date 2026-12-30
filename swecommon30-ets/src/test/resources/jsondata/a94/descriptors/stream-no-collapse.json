@@ -1,0 +1,26 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "rec",
+    "fields": [
+      {
+        "type": "Text",
+        "name": "id",
+        "definition": "http://example.org/def/id"
+      },
+      {
+        "type": "Geometry",
+        "name": "geom",
+        "definition": "http://www.opengis.net/def/property/OGC/0/Geometry",
+        "srs": "http://127.0.0.1:8794/defs/crs-2d.xml"
+      }
+    ]
+  },
+  "encoding": {
+    "type": "TextEncoding",
+    "blockSeparator": "\n",
+    "tokenSeparator": ";",
+    "collapseWhiteSpaces": false
+  }
+}

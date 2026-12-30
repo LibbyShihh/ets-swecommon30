@@ -84,6 +84,7 @@
       <class name="org.opengis.cite.swecommon30.jsonschema.TextSeparatorsValidTest" />
       <class name="org.opengis.cite.swecommon30.jsonschema.TextOptionalFieldMarkerPresentTest" />
       <class name="org.opengis.cite.swecommon30.jsonschema.TextChoiceSelectionMarkerValidTest" />
+      <class name="org.opengis.cite.swecommon30.jsonschema.TextGeometryValidTest" />
     </classes>
   </test>
   <!-- Add test sets for other conformance classes/levels -->

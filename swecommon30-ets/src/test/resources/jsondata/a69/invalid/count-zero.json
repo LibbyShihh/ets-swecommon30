@@ -1,0 +1,37 @@
+{
+  "type": "DataStream",
+  "name": "records",
+  "label": "records",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "record",
+    "fields": [
+      {
+        "type": "Count",
+        "name": "first",
+        "definition": "http://example.org/def/count"
+      },
+      {
+        "type": "DataArray",
+        "name": "counts",
+        "definition": "http://example.org/def/counts",
+        "elementCount": {
+          "value": 0
+        },
+        "elementType": {
+          "type": "Count",
+          "name": "count",
+          "definition": "http://example.org/def/count"
+        }
+      }
+    ]
+  },
+  "encoding": {
+    "type": "TextEncoding",
+    "tokenSeparator": ",",
+    "blockSeparator": "\n"
+  },
+  "values": {
+    "href": "data:text/plain,5,"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "DataStream",
+  "label": "Feature Detections",
+  "definition": "http://sensorml.com/ont/swe/property/WeatherData",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "detection",
+    "fields": [
+      {
+        "type": "Time",
+        "name": "time",
+        "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+        "uom": {
+          "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      {
+        "type": "Category",
+        "name": "type",
+        "definition": "http://www.opengis.net/def/featureType",
+        "codeSpace": "http://x-myorg.net/def/VehicleTypes"
+      },
+      {
+        "type": "Geometry",
+        "name": "geom",
+        "definition": "http://www.opengis.net/def/property/OGC/0/Geometry",
+        "srs": "http://127.0.0.1:9/defs/crs-2d.xml"
+      }
+    ]
+  },
+  "encoding": {
+    "type": "TextEncoding",
+    "tokenSeparator": ";",
+    "blockSeparator": "\n"
+  },
+  "values": {
+    "href": "http://127.0.0.1:8769/data/detections.txt"
+  }
+}

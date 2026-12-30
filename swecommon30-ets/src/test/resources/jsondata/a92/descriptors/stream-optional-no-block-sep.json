@@ -1,0 +1,11 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "log",
+    "fields": [
+      { "type": "Text", "name": "note", "definition": "http://example.org/def/note", "optional": true }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "tokenSeparator": "|" }
+}

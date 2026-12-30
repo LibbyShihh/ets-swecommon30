@@ -1,0 +1,40 @@
+{
+  "type": "DataArray",
+  "definition": "http://sensorml.com/ont/swe/property/Table",
+  "label": "Observations",
+  "elementType": {
+    "name": "obs",
+    "type": "DataRecord",
+    "label": "Observation",
+    "fields": [
+      {
+        "name": "time",
+        "type": "Time",
+        "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+        "label": "Sampling Time",
+        "uom": {
+          "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      {
+        "name": "temp",
+        "type": "Quantity",
+        "definition": "http://qudt.org/vocab/quantitykind/Temperature",
+        "label": "Temperature",
+        "uom": {
+          "code": "Cel"
+        }
+      }
+    ]
+  },
+  "encoding": {
+    "type": "JSONEncoding",
+    "recordsAsArrays": true
+  },
+  "values": [
+    [
+      "2026-12-21T08:00:00Z",
+      21.5
+    ]
+  ]
+}

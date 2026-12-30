@@ -1,0 +1,68 @@
+{
+  "type": "DataRecord",
+  "definition": "http://sensorml.com/ont/swe/property/Profile",
+  "label": "Profile",
+  "fields": [
+    {
+      "name": "textBlock",
+      "type": "DataArray",
+      "definition": "http://sensorml.com/ont/swe/property/Table",
+      "label": "Text Block",
+      "elementType": {
+        "name": "obs",
+        "type": "DataRecord",
+        "label": "Observation",
+        "fields": [
+          {
+            "name": "time",
+            "type": "Time",
+            "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+            "label": "Sampling Time",
+            "uom": {
+              "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+            }
+          },
+          {
+            "name": "temp",
+            "type": "Quantity",
+            "definition": "http://qudt.org/vocab/quantitykind/Temperature",
+            "label": "Temperature",
+            "uom": {
+              "code": "Cel"
+            }
+          }
+        ]
+      },
+      "encoding": {
+        "type": "TextEncoding",
+        "tokenSeparator": ",",
+        "blockSeparator": "\n"
+      },
+      "values": {
+        "href": "http://127.0.0.1:8768/data/not-json.txt"
+      }
+    },
+    {
+      "name": "jsonBlock",
+      "type": "DataArray",
+      "definition": "http://sensorml.com/ont/swe/property/Table",
+      "label": "JSON Block",
+      "elementType": {
+        "name": "depth",
+        "type": "Quantity",
+        "definition": "http://qudt.org/vocab/quantitykind/Depth",
+        "label": "Depth",
+        "uom": {
+          "code": "m"
+        }
+      },
+      "encoding": {
+        "type": "JSONEncoding"
+      },
+      "values": [
+        0.5,
+        1.0
+      ]
+    }
+  ]
+}

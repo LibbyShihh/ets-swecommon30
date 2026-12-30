@@ -58,6 +58,11 @@
       <class name="org.opengis.cite.swecommon30.jsonschema.JsonGeomComponentsTest" />
     </classes>
   </test>
+  <test name="A.14 Simple Encodings JSON Schema (/conf/json-simple-encodings)">
+    <classes>
+      <class name="org.opengis.cite.swecommon30.jsonschema.JsonEncodingRulesAppliedTest" />
+    </classes>
+  </test>
   <test name="A.16 General Encoding Rules (/conf/general-encoding-rules)">
     <classes>
       <class name="org.opengis.cite.swecommon30.jsonschema.RecordEncodingRuleTest" />

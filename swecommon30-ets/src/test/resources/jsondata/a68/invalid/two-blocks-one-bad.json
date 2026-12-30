@@ -1,0 +1,51 @@
+{
+  "type": "DataRecord",
+  "definition": "http://sensorml.com/ont/swe/property/Profile",
+  "label": "Profile",
+  "fields": [
+    {
+      "name": "good",
+      "type": "DataArray",
+      "definition": "http://sensorml.com/ont/swe/property/Table",
+      "label": "Good",
+      "elementType": {
+        "name": "depth",
+        "type": "Quantity",
+        "definition": "http://qudt.org/vocab/quantitykind/Depth",
+        "label": "Depth",
+        "uom": {
+          "code": "m"
+        }
+      },
+      "encoding": {
+        "type": "JSONEncoding"
+      },
+      "values": [
+        0.5,
+        1.0
+      ]
+    },
+    {
+      "name": "bad",
+      "type": "DataArray",
+      "definition": "http://sensorml.com/ont/swe/property/Table",
+      "label": "Bad",
+      "elementType": {
+        "name": "depth",
+        "type": "Quantity",
+        "definition": "http://qudt.org/vocab/quantitykind/Depth",
+        "label": "Depth",
+        "uom": {
+          "code": "m"
+        }
+      },
+      "encoding": {
+        "type": "JSONEncoding"
+      },
+      "values": [
+        0.5,
+        "deep"
+      ]
+    }
+  ]
+}

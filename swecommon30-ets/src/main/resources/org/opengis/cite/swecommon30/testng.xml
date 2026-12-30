@@ -81,6 +81,7 @@
   <test name="A.18 Text Encoding Rules (/conf/text-encoding-rules)">
     <classes>
       <class name="org.opengis.cite.swecommon30.jsonschema.TextAbnfSyntaxValidTest" />
+      <class name="org.opengis.cite.swecommon30.jsonschema.TextSeparatorsValidTest" />
     </classes>
   </test>
   <!-- Add test sets for other conformance classes/levels -->

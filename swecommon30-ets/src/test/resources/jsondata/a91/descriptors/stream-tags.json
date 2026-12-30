@@ -1,0 +1,17 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "item",
+    "fields": [
+      { "type": "Count", "name": "id", "definition": "http://example.org/def/id" },
+      {
+        "type": "DataArray",
+        "name": "tags",
+        "definition": "http://example.org/def/tags",
+        "elementType": { "type": "Text", "name": "tag", "definition": "http://example.org/def/tag" }
+      }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "tokenSeparator": ",", "blockSeparator": ";" }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataChoice",
+    "name": "message",
+    "items": [
+      { "type": "Text", "name": "note", "definition": "http://example.org/def/note" },
+      { "type": "Count", "name": "code", "definition": "http://example.org/def/code" }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "tokenSeparator": "|" }
+}

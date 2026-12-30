@@ -1,0 +1,19 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataChoice",
+    "name": "message",
+    "items": [
+      {
+        "type": "DataRecord",
+        "name": "TEMP",
+        "fields": [
+          { "type": "Time", "name": "time", "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime", "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" } },
+          { "type": "Quantity", "name": "temp", "definition": "http://mmisw.org/ont/cf/parameter/air_temperature", "uom": { "code": "Cel" } }
+        ]
+      },
+      { "name": "WIND", "href": "http://example.org/components/wind-record.json" }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": "," }
+}

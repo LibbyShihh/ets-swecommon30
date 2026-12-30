@@ -1,0 +1,12 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "rec",
+    "fields": [
+      { "type": "Quantity", "name": "temp", "definition": "http://mmisw.org/ont/cf/parameter/air_temperature", "uom": { "code": "Cel" } },
+      { "name": "other", "href": "http://example.org/components/other.json" }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": "," }
+}

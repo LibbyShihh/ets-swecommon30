@@ -1,0 +1,21 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "all",
+    "fields": [
+      { "type": "Boolean", "name": "flag", "definition": "http://example.org/def/flag" },
+      { "type": "Count", "name": "count", "definition": "http://example.org/def/count" },
+      { "type": "Quantity", "name": "q1", "definition": "http://example.org/def/q", "uom": { "code": "m" } },
+      { "type": "Quantity", "name": "q2", "definition": "http://example.org/def/q", "uom": { "code": "m" } },
+      { "type": "Quantity", "name": "q3", "definition": "http://example.org/def/q", "uom": { "code": "m" } },
+      { "type": "Time", "name": "date", "definition": "http://example.org/def/t", "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" } },
+      { "type": "Time", "name": "dateTime", "definition": "http://example.org/def/t", "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" } },
+      { "type": "Time", "name": "seconds", "definition": "http://example.org/def/t", "uom": { "code": "s" } },
+      { "type": "Text", "name": "text", "definition": "http://example.org/def/text" },
+      { "type": "Category", "name": "category", "definition": "http://example.org/def/cat" },
+      { "type": "QuantityRange", "name": "range", "definition": "http://example.org/def/range", "uom": { "code": "m" } }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": "," }
+}

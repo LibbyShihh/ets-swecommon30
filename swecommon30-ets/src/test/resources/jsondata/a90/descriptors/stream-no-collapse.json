@@ -1,0 +1,16 @@
+{
+  "type": "DataStream",
+  "label": "Weather Data",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "weatherData",
+    "fields": [
+      { "type": "Time", "name": "time", "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime", "uom": { "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" } },
+      { "type": "Quantity", "name": "temp", "definition": "http://mmisw.org/ont/cf/parameter/air_temperature", "uom": { "code": "Cel" } },
+      { "type": "Quantity", "name": "press", "definition": "http://mmisw.org/ont/cf/parameter/air_pressure_at_mean_sea_level", "uom": { "code": "HPa" } },
+      { "type": "Quantity", "name": "windSpeed", "definition": "http://mmisw.org/ont/cf/parameter/wind_speed", "uom": { "code": "km/h" } },
+      { "type": "Quantity", "name": "windDir", "definition": "http://mmisw.org/ont/cf/parameter/wind_to_direction", "uom": { "code": "deg" } }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": ",", "collapseWhiteSpaces": false }
+}

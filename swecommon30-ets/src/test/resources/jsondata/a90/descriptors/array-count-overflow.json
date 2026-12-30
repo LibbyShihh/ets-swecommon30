@@ -1,0 +1,7 @@
+{
+  "type": "DataArray",
+  "definition": "http://example.org/def/counts",
+  "elementCount": { "value": 4294967298 },
+  "elementType": { "type": "Count", "name": "count", "definition": "http://example.org/def/count" },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "@@", "tokenSeparator": "," }
+}

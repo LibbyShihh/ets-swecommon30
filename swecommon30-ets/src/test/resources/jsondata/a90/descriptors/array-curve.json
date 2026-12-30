@@ -1,0 +1,14 @@
+{
+  "type": "DataArray",
+  "definition": "http://sweet.jpl.nasa.gov/2.0/mathFunction.owl#Function",
+  "elementCount": { "value": 5 },
+  "elementType": {
+    "type": "DataRecord",
+    "name": "point",
+    "fields": [
+      { "type": "Quantity", "name": "temp", "definition": "http://sweet.jpl.nasa.gov/2.0/physThermo.owl#Temperature", "uom": { "code": "Cel" } },
+      { "type": "Quantity", "name": "error", "definition": "http://sweet.jpl.nasa.gov/2.0/sciUncertainty.owl#Error", "uom": { "code": "%" } }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": " ", "tokenSeparator": "," }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "DataStream",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "record",
+    "fields": [
+      { "type": "Count", "name": "first", "definition": "http://example.org/def/count" },
+      {
+        "type": "DataArray",
+        "name": "counts",
+        "definition": "http://example.org/def/counts",
+        "elementCount": { "value": -1 },
+        "elementType": { "type": "Count", "name": "count", "definition": "http://example.org/def/count" }
+      }
+    ]
+  },
+  "encoding": { "type": "TextEncoding", "blockSeparator": "\n", "tokenSeparator": "," }
+}

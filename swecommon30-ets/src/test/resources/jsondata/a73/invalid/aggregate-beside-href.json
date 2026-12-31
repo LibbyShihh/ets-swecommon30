@@ -1,0 +1,70 @@
+{
+  "type": "DataStream",
+  "label": "Sensor Stream",
+  "elementType": {
+    "name": "sample",
+    "type": "DataRecord",
+    "fields": [
+      {
+        "name": "time",
+        "type": "Time",
+        "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+        "label": "Sampling Time",
+        "uom": {
+          "code": "s"
+        }
+      },
+      {
+        "name": "location",
+        "type": "Vector",
+        "definition": "http://example.org/def/location",
+        "label": "Location",
+        "referenceFrame": "http://www.opengis.net/def/crs/EPSG/0/4326",
+        "coordinates": [
+          {
+            "name": "lat",
+            "type": "Quantity",
+            "definition": "http://example.org/def/lat",
+            "label": "lat",
+            "uom": {
+              "code": "m"
+            }
+          },
+          {
+            "name": "lon",
+            "type": "Quantity",
+            "definition": "http://example.org/def/lon",
+            "label": "lon",
+            "uom": {
+              "code": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "temp",
+        "href": "http://example.org/temp.json"
+      }
+    ]
+  },
+  "encoding": {
+    "type": "BinaryEncoding",
+    "byteOrder": "bigEndian",
+    "byteEncoding": "raw",
+    "members": [
+      {
+        "type": "Component",
+        "ref": "sample/temp",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Component",
+        "ref": "sample/location",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      }
+    ]
+  },
+  "values": {
+    "href": "http://example.org/data.bin"
+  }
+}

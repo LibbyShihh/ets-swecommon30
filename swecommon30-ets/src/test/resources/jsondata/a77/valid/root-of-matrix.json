@@ -1,0 +1,42 @@
+{
+  "type": "Matrix",
+  "label": "Rotation",
+  "definition": "http://example.org/def/rotation",
+  "elementCount": {
+    "definition": "http://example.org/def/size",
+    "value": 4
+  },
+  "elementType": {
+    "name": "line",
+    "type": "DataArray",
+    "definition": "http://example.org/def/line",
+    "elementCount": {
+      "definition": "http://example.org/def/size",
+      "value": 4
+    },
+    "elementType": {
+      "name": "cell",
+      "type": "Quantity",
+      "definition": "http://example.org/def/cell",
+      "label": "cell",
+      "uom": {
+        "code": "m"
+      }
+    }
+  },
+  "encoding": {
+    "type": "BinaryEncoding",
+    "byteOrder": "bigEndian",
+    "byteEncoding": "raw",
+    "members": [
+      {
+        "type": "Block",
+        "ref": "line",
+        "compression": "http://example.org/def/H264"
+      }
+    ]
+  },
+  "values": {
+    "href": "http://example.org/data.bin"
+  }
+}

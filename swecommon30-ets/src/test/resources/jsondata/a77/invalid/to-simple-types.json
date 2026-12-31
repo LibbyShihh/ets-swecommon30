@@ -1,0 +1,144 @@
+{
+  "type": "DataStream",
+  "label": "Sensor Stream",
+  "elementType": {
+    "name": "sample",
+    "type": "DataRecord",
+    "fields": [
+      {
+        "name": "flag",
+        "type": "Boolean",
+        "definition": "http://example.org/def/flag",
+        "label": "flag"
+      },
+      {
+        "name": "count",
+        "type": "Count",
+        "definition": "http://example.org/def/count",
+        "label": "count"
+      },
+      {
+        "name": "depth",
+        "type": "Quantity",
+        "definition": "http://example.org/def/depth",
+        "label": "depth",
+        "uom": {
+          "code": "m"
+        }
+      },
+      {
+        "name": "time",
+        "type": "Time",
+        "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+        "label": "Sampling Time",
+        "uom": {
+          "code": "s"
+        }
+      },
+      {
+        "name": "species",
+        "type": "Category",
+        "definition": "http://example.org/def/species",
+        "label": "species",
+        "codeSpace": "http://example.org/def/species-list"
+      },
+      {
+        "name": "note",
+        "type": "Text",
+        "definition": "http://example.org/def/note",
+        "label": "note"
+      },
+      {
+        "name": "countRange",
+        "type": "CountRange",
+        "definition": "http://example.org/def/countRange",
+        "label": "countRange"
+      },
+      {
+        "name": "depthRange",
+        "type": "QuantityRange",
+        "definition": "http://example.org/def/depthRange",
+        "label": "depthRange",
+        "uom": {
+          "code": "m"
+        }
+      },
+      {
+        "name": "period",
+        "type": "TimeRange",
+        "definition": "http://example.org/def/period",
+        "label": "period",
+        "uom": {
+          "code": "s"
+        }
+      },
+      {
+        "name": "eraRange",
+        "type": "CategoryRange",
+        "definition": "http://example.org/def/eraRange",
+        "label": "eraRange",
+        "codeSpace": "http://example.org/def/eras"
+      }
+    ]
+  },
+  "encoding": {
+    "type": "BinaryEncoding",
+    "byteOrder": "bigEndian",
+    "byteEncoding": "raw",
+    "members": [
+      {
+        "type": "Block",
+        "ref": "/flag",
+        "compression": "http://example.org/def/H264"
+      },
+      {
+        "type": "Block",
+        "ref": "sample/count",
+        "compression": "http://example.org/def/H264"
+      },
+      {
+        "type": "Block",
+        "ref": "/depth",
+        "compression": "http://example.org/def/H264"
+      },
+      {
+        "type": "Block",
+        "ref": "sample/time",
+        "compression": "http://example.org/def/H264"
+      },
+      {
+        "type": "Block",
+        "ref": "/species",
+        "compression": "http://example.org/def/H264"
+      },
+      {
+        "type": "Block",
+        "ref": "sample/note",
+        "compression": "http://example.org/def/H264"
+      },
+      {
+        "type": "Block",
+        "ref": "/countRange",
+        "compression": "http://example.org/def/H264"
+      },
+      {
+        "type": "Block",
+        "ref": "sample/depthRange",
+        "compression": "http://example.org/def/H264"
+      },
+      {
+        "type": "Block",
+        "ref": "/period",
+        "compression": "http://example.org/def/H264"
+      },
+      {
+        "type": "Block",
+        "ref": "sample/eraRange",
+        "compression": "http://example.org/def/H264"
+      }
+    ]
+  },
+  "values": {
+    "href": "http://example.org/data.bin"
+  }
+}

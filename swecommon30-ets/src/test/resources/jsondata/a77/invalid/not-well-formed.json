@@ -1,0 +1,3 @@
+{
+  "type": "DataStream",
+  "encoding": { "type": "BinaryEncoding", "members": [

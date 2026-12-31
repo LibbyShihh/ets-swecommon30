@@ -1,0 +1,22 @@
+{
+  "type": "DataArray",
+  "name": "counts",
+  "label": "counts",
+  "definition": "http://example.org/def/counts",
+  "elementCount": {
+    "value": 2.0
+  },
+  "elementType": {
+    "type": "Count",
+    "name": "count",
+    "definition": "http://example.org/def/count"
+  },
+  "encoding": {
+    "type": "TextEncoding",
+    "tokenSeparator": ",",
+    "blockSeparator": "@@"
+  },
+  "values": {
+    "href": "data:text/plain,1@@2"
+  }
+}

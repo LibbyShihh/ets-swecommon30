@@ -1,0 +1,18 @@
+{
+  "type": "DataStream",
+  "name": "notes",
+  "label": "notes",
+  "elementType": {
+    "type": "Text",
+    "name": "note",
+    "definition": "http://example.org/def/note"
+  },
+  "encoding": {
+    "type": "TextEncoding",
+    "tokenSeparator": ",",
+    "blockSeparator": "\n"
+  },
+  "values": {
+    "href": "data:text/plain,a%01b"
+  }
+}

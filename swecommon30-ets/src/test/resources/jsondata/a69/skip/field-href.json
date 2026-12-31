@@ -1,0 +1,31 @@
+{
+  "type": "DataStream",
+  "label": "Weather",
+  "definition": "http://sensorml.com/ont/swe/property/WeatherData",
+  "elementType": {
+    "type": "DataRecord",
+    "name": "obs",
+    "fields": [
+      {
+        "type": "Time",
+        "name": "time",
+        "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+        "uom": {
+          "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      {
+        "name": "other",
+        "href": "http://127.0.0.1:8769/defs/other-component.json"
+      }
+    ]
+  },
+  "encoding": {
+    "type": "TextEncoding",
+    "tokenSeparator": ",",
+    "blockSeparator": "\n"
+  },
+  "values": {
+    "href": "http://127.0.0.1:8769/data/href-field.txt"
+  }
+}

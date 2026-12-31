@@ -1,0 +1,21 @@
+{
+  "type": "DataStream",
+  "name": "times",
+  "label": "times",
+  "elementType": {
+    "type": "Time",
+    "name": "time",
+    "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+    "uom": {
+      "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+    }
+  },
+  "encoding": {
+    "type": "TextEncoding",
+    "tokenSeparator": ",",
+    "blockSeparator": "\n"
+  },
+  "values": {
+    "href": "data:text/plain,2023-03-20T15:40:00%2B00:60"
+  }
+}

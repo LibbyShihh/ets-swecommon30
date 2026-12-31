@@ -1,0 +1,8 @@
+{
+  "type": "Quantity",
+  "name": "temp",
+  "definition": "http://qudt.org/vocab/quantitykind/Temperature",
+  "uom": {
+    "code": "Cel"
+  }
+}

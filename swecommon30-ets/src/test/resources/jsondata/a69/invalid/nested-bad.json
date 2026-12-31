@@ -1,0 +1,56 @@
+{
+  "type": "DataRecord",
+  "label": "Profile",
+  "definition": "http://sensorml.com/ont/swe/property/Profile",
+  "fields": [
+    {
+      "type": "Text",
+      "name": "site",
+      "definition": "http://example.org/def/site"
+    },
+    {
+      "type": "DataArray",
+      "name": "table",
+      "label": "table",
+      "definition": "http://sensorml.com/ont/swe/property/Table",
+      "elementCount": {
+        "value": 2
+      },
+      "elementType": {
+        "type": "DataRecord",
+        "name": "obs",
+        "fields": [
+          {
+            "type": "Time",
+            "name": "time",
+            "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+            "uom": {
+              "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+            }
+          },
+          {
+            "type": "Quantity",
+            "name": "temp",
+            "definition": "http://qudt.org/vocab/quantitykind/Temperature",
+            "uom": {
+              "code": "Cel"
+            }
+          },
+          {
+            "type": "Text",
+            "name": "sky",
+            "definition": "http://example.org/def/sky"
+          }
+        ]
+      },
+      "encoding": {
+        "type": "TextEncoding",
+        "tokenSeparator": ",",
+        "blockSeparator": "\n"
+      },
+      "values": {
+        "href": "http://127.0.0.1:8769/data/weather-bad-quantity.txt"
+      }
+    }
+  ]
+}

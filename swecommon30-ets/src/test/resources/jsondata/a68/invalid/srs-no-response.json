@@ -1,0 +1,24 @@
+{
+  "type": "DataArray",
+  "definition": "http://sensorml.com/ont/swe/property/Table",
+  "label": "Locations",
+  "elementType": {
+    "name": "loc",
+    "type": "Geometry",
+    "definition": "http://sensorml.com/ont/swe/property/Location",
+    "label": "Location",
+    "srs": "http://127.0.0.1:9/crs"
+  },
+  "encoding": {
+    "type": "JSONEncoding"
+  },
+  "values": [
+    {
+      "type": "Point",
+      "coordinates": [
+        1.0,
+        2.0
+      ]
+    }
+  ]
+}

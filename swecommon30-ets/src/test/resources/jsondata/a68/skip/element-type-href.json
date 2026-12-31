@@ -1,0 +1,16 @@
+{
+  "type": "DataArray",
+  "definition": "http://sensorml.com/ont/swe/property/Table",
+  "label": "Temperatures",
+  "elementType": {
+    "name": "temp",
+    "href": "http://example.org/temp.json"
+  },
+  "encoding": {
+    "type": "JSONEncoding"
+  },
+  "values": [
+    21.5,
+    22.0
+  ]
+}

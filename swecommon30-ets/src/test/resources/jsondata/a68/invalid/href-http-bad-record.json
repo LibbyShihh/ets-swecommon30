@@ -1,0 +1,36 @@
+{
+  "type": "DataStream",
+  "definition": "http://sensorml.com/ont/swe/property/WeatherData",
+  "label": "Weather",
+  "elementType": {
+    "name": "obs",
+    "type": "DataRecord",
+    "label": "Observation",
+    "fields": [
+      {
+        "name": "time",
+        "type": "Time",
+        "definition": "http://www.opengis.net/def/property/OGC/0/SamplingTime",
+        "label": "Sampling Time",
+        "uom": {
+          "href": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      {
+        "name": "temp",
+        "type": "Quantity",
+        "definition": "http://qudt.org/vocab/quantitykind/Temperature",
+        "label": "Temperature",
+        "uom": {
+          "code": "Cel"
+        }
+      }
+    ]
+  },
+  "encoding": {
+    "type": "JSONEncoding"
+  },
+  "values": {
+    "href": "http://127.0.0.1:8768/data/stream-bad-record.json"
+  }
+}

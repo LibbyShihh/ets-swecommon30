@@ -1,0 +1,17 @@
+{
+  "type": "DataArray",
+  "definition": "http://sensorml.com/ont/swe/property/Table",
+  "label": "Counts",
+  "elementType": {
+    "name": "n",
+    "type": "Count",
+    "definition": "http://sensorml.com/ont/swe/property/N",
+    "label": "N"
+  },
+  "encoding": {
+    "type": "JSONEncoding"
+  },
+  "values": {
+    "href": "data:application/json;base64,WzEsIDIsIDNd"
+  }
+}

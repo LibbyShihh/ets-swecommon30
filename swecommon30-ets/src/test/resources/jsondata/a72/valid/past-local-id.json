@@ -1,0 +1,51 @@
+{
+  "type": "DataStream",
+  "label": "Video Stream",
+  "elementType": {
+    "name": "sample",
+    "type": "DataRecord",
+    "fields": [
+      {
+        "name": "time",
+        "href": "#shared"
+      },
+      {
+        "name": "img",
+        "href": "http://example.org/img.json"
+      },
+      {
+        "type": "DataRecord",
+        "id": "shared",
+        "name": "shared",
+        "fields": [
+          {
+            "name": "x",
+            "type": "Count",
+            "definition": "http://example.org/x",
+            "label": "x"
+          }
+        ]
+      }
+    ]
+  },
+  "encoding": {
+    "type": "BinaryEncoding",
+    "byteOrder": "bigEndian",
+    "byteEncoding": "raw",
+    "members": [
+      {
+        "type": "Component",
+        "ref": "sample/time/x",
+        "dataType": "http://www.opengis.net/def/dataType/OGC/0/double"
+      },
+      {
+        "type": "Block",
+        "ref": "sample/img",
+        "compression": "http://example.org/def/H264"
+      }
+    ]
+  },
+  "values": {
+    "href": "http://example.org/data.bin"
+  }
+}
